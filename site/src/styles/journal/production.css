@@ -192,7 +192,7 @@ body.field-journal:not(.focused) #production-journal #body{scroll-margin-top:44p
 #production-journal .reading-column{width:100%;margin:0;min-width:0}
 #production-journal #body{padding-top:20px}
 #production-journal .chapter-lead{position:relative;width:100%;margin:0;padding:18px 22px 20px;background:color-mix(in srgb,var(--rd-panel) 62%,transparent);border:1px solid var(--rd-line);border-left:2px solid var(--rd-copper);border-radius:0 4px 4px 0}
-#production-journal .chapter-lead::before{content:'CHAPTER BRIEF / 章首导言';display:block;margin-bottom:8px;font:10px/1.5 var(--rd-mono);letter-spacing:.14em;color:var(--rd-copper)}
+#production-journal .chapter-lead::before{content:'CHAPTER BRIEF / 章首导言';display:block;margin-bottom:10px;font:15px/1.55 var(--rd-mono);letter-spacing:.04em;color:var(--rd-copper)}
 #production-journal .chapter-lead p{margin:0;font-family:'Noto Serif SC','Source Han Serif SC','Songti SC','SimSun',serif;font-size:clamp(1.05rem,1.15vw,1.18rem);line-height:1.88;letter-spacing:.015em;color:var(--rd-ink);text-wrap:pretty}
 html[data-theme=dark] #production-journal .chapter-lead{background:color-mix(in srgb,var(--rd-panel) 78%,transparent)}
 #production-journal .chapter-lead+.article-section{padding-top:36px}
@@ -210,7 +210,9 @@ html[data-theme=dark] #production-journal .chapter-lead{background:color-mix(in 
 #production-journal .plate-svg .plate-node.is-active{stroke:#f5cc86;fill:#f5cc86;opacity:1}
 #production-journal .plate-svg .plate-node text{stroke:none}
 #production-journal .article-section{display:block;min-width:0}
-#production-journal .section-marker{padding:0 0 16px;border:0;margin:0}
+#production-journal .section-marker{padding:0 0 14px;border:0;margin:0;font:15px/1.6 var(--rd-mono);letter-spacing:.04em;color:var(--rd-copper)}
+@media(min-width:1600px){#production-journal .chapter-lead::before,#production-journal .section-marker{font-size:16px}}
+@media(min-width:2200px){#production-journal .chapter-lead::before,#production-journal .section-marker{font-size:17px}}
 #production-journal .section-content{min-width:0;width:100%}
 #production-journal .section-content> :is(p,ul,ol,blockquote){max-width:none}
 #production-journal .field-route,#production-journal .chapter-margin{display:block;position:sticky;top:var(--rail-top,calc(var(--reader-chrome-height,76px) + 72px));align-self:start;max-height:none;overflow:visible;padding:28px 4px 16px 0;min-width:0}
