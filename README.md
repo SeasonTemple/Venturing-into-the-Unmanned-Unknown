@@ -5,7 +5,7 @@
 [![License](https://img.shields.io/badge/license-BSL%201.1-555?style=flat-square&labelColor=2b2f36)](./LICENSE)
 [![Version](https://img.shields.io/badge/version-v0.0.5-555?style=flat-square&labelColor=2b2f36)](https://github.com/SeasonTemple/Venturing-into-the-Unmanned-Unknown/tree/main)
 
-**Agent 为生产与执行主体。** 生成成本下降后，瓶颈在**正确性证据**：可执行规格、验证与测试、**性质级门禁**；人提供意图输入并作为 HITL 裁决源之一。基建与软件开发分开。基建是最精炼原型或一条既有真实路径已经运行，且日志、行为与失败有唯一权威访问，优先封装为 MCP。软件开发从可判定意图开始。意图不依赖进程已经启动；进程能启动，不代替性质级门禁。
+**Agent 为生产与执行主体。** 生成成本下降后，瓶颈在**正确性证据**：可执行规格、验证与测试、**性质级门禁**；人提供意图输入并作为 HITL 裁决源之一。基建与软件开发分开。基建是最简核心链路已经运行，且日志、行为与失败有唯一权威访问，优先封装为 MCP。这条链路是系统赖以成立的最短一段，不是演示原型，也不是任意旁路。软件开发从可判定意图开始。意图不依赖进程已经启动；进程能启动，不代替性质级门禁。
 
 版本：**v0.0.5**。方法论维护于 `main`；正式 Release 以 tag 为准。章节顺序为实现 → 验证 → 测试。
 
