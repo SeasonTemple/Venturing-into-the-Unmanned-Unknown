@@ -8,7 +8,7 @@ export const cfg = JSON.parse(readFileSync(new URL('../book.config.json', import
 
 export const GITHUB_URL = 'https://github.com/SeasonTemple/Venturing-into-the-Unmanned-Unknown';
 export const TAGLINE =
-  'Agent 为生产主体。瓶颈在正确性证据。设计与实现的推进期，先跑通一条端到端路径并留下可重放观测；性质级门禁另行举证。人提供意图并参与 HITL。';
+  'Agent 为生产主体。先做基建：最精炼原型可运行，日志与行为有权威访问（优先 MCP），再进入软件开发。瓶颈仍在正确性证据。';
 
 const strip = (s) => s.replace(/\/+$/, '');
 
