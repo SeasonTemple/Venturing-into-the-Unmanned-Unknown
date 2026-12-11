@@ -42,10 +42,20 @@ def main():
     parser.add_argument('--staged', action='store_true')
     parser.add_argument('--history', action='store_true')
     args = parser.parse_args()
-    policy = json.loads(git('show', ':config/repository-assets.json' if args.staged
-                            else 'HEAD:config/repository-assets.json'))
+    if args.staged:
+        policy = json.loads(git('show', ':config/repository-assets.json'))
+    elif args.history:
+        with open('config/repository-assets.json', encoding='utf-8') as f:
+            policy = json.load(f)
+    else:
+        policy = json.loads(git('show', 'HEAD:config/repository-assets.json'))
+
     registered = set(policy['assets'])
-    prototype_sources = set(policy['prototypeSources'])
+    prototype_sources = set(policy.get('prototypeSources', []))
+    if args.history:
+        registered |= set(policy.get('retiredHistoryAssets', {}))
+        prototype_sources |= set(policy.get('retiredPrototypeSources', []))
+
     for path in prototype_sources:
         if not path.startswith('prototypes/') or 'candidates' in PurePosixPath(path).parts or not (
                 PurePosixPath(path).suffix in SOURCE or path.endswith(('.spec.json', '.recipe.json'))):

@@ -63,13 +63,19 @@
 
 | 你改了 | 必须同步 |
 |--------|----------|
-| 章节标题 | `book.config.json` 中对应 `chapters[].title`，以及 README 的「章节一览」表 |
-| 章节顺序、新增或删除章节 | `book.config.json`（章节顺序的唯一真源）、README「章节一览」表、对应 `skills/` 目录，以及根目录 `SKILL.md` 的路由表 |
+| 章节正文（增改 H2 标题） | `site/src/scripts/journal/chapter-surveys.mjs` 的 `surveyTargets`（若目标标题改动） |
+| 章节标题 | `book.config.json` 中对应 `chapters[].title`，以及 README 的「章节与 Skill」表 |
+| 章节顺序、新增或删除章节 | `book.config.json`（章节顺序的唯一真源）、README「章节与 Skill」表、对应 `skills/` 目录、根目录 `SKILL.md` 路由表，以及 `site/src/scripts/journal/chapter-surveys.mjs` |
 | 技能目录名或 `name` | 目录名与 `name` 保持一致，并同步 `book.config.json` 的 `skill`、README 章节表、根目录 `SKILL.md` 路由表 |
-| 版本号 | README 的「版本」段、徽章与 `book.config.json` 的 `version`、`CITATION.cff` 的 `version` / `date-released`；**先同步这些，再打 tag** |
-| 外部依赖（`npx skills add ...`） | README「快速安装」、根目录 `SKILL.md`，以及 `THIRD_PARTY_NOTICES.md` |
+| 版本号 | README 的版本行与徽章、`book.config.json` 的 `version`、`CITATION.cff` 的 `version` / `date-released`；**先同步这些，再打 tag** |
+| 外部依赖 | README「快速开始」、根目录 `SKILL.md`，以及 `THIRD_PARTY_NOTICES.md` |
 
-> 章节顺序只认 `book.config.json`；脚本与文档都不要再硬编码一份章节列表。
+> 章节顺序只认 `book.config.json`；脚本与文档都不要再硬编码一份章节列表。改动后运行本地校验，确保与 CI 同一套基准：
+>
+> ```sh
+> node scripts/validate.mjs
+> (cd site && npm run build && npm run verify)
+> ```
 
 ## 不要做的事
 

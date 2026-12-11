@@ -7,31 +7,25 @@
 - 短名：AI-Native SDLC Guidebook
 - GitHub 仓库：`Venturing-into-the-Unmanned-Unknown`
 
-## Skill 命名
+## Skill 与章节真源
 
-- 目录与 `name` 字段：`ai-native-sdlc-<topic>`
-- 小写，短横线分隔
-- `description` 必须包含触发场景
+- 章节顺序、标题与版本唯一真源：`book.config.json`
+- 目录与 `name` 字段：`skills/ai-native-sdlc-<topic>/SKILL.md`，小写短横线分隔，`name` 必须等于目录名
+- `description` 须以一句简短概括 + 触发场景构成（首页章节卡片与 `llms.txt` 从此提取摘要）
+- 根索引 `SKILL.md` 的路由表与 `README.md` 章节表必须与 `book.config.json` 一致（由 `node scripts/validate.mjs` 强制校验）
 
-## 章节正文统一结构
+## 章节正文约定
 
-1. 本章定位
-2. 理论框架
-3. 工具准备
-4. 规范执行流程
-5. 简洁实例
-6. 检查清单
-7. Agent 执行要点
-8. 常见反模式
-9. 本章要点
-10. 与前后章衔接（可选）
+每章保持清晰直白、避免重复套话，一般包含：
 
-## 文件编码
+1. 开篇定位（必要时单行注明前置条件）
+2. 本阶段职责（单张人 / Agent / 系统保证表）
+3. 核心原则、模型或防错手段
+4. 关键工程实例（适用时）
+5. 规范执行流程与质量门禁
 
-- UTF-8
-- Markdown
+## 文件编码与版本策略
 
-## 版本策略
-
-- 指南版本与仓库 tag 对齐（如 v0.1.0）
-- 破坏性流程变更需在 README 与相关 Skill 中说明
+- UTF-8 Markdown
+- 指南版本与仓库 `v*` tag 对齐，同步维护 `book.config.json`、`README.md` 与 `CITATION.cff`
+- 破坏性流程变更须在 `README.md` 与相关章节说明

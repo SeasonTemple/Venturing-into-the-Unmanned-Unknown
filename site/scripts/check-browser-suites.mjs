@@ -2,9 +2,10 @@ import { spawn, execFileSync } from 'node:child_process';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
-const checkScript = resolve(repoRoot, 'prototypes/visual-direction/browser-check.mjs');
-const serveScript = resolve(repoRoot, 'prototypes/visual-direction/serve.mjs');
+const scriptDir = dirname(fileURLToPath(import.meta.url));
+const repoRoot = resolve(scriptDir, '../..');
+const checkScript = resolve(scriptDir, 'browser-check.mjs');
+const serveScript = resolve(scriptDir, 'serve-dist.mjs');
 const probeUrl = 'http://127.0.0.1:4395/';
 
 async function isReachable(url) {

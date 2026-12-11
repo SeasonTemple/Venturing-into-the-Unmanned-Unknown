@@ -3,7 +3,7 @@
 import * as T from 'three';
 import {ImprovedNoise} from 'three/addons/math/ImprovedNoise.js';
 import {writeFile} from 'node:fs/promises';
-import {createReliefField,reliefView} from '../../prototypes/visual-direction/relief-field.mjs';
+import {createReliefField,reliefView} from './relief-field.mjs';
 import {surveyRoutes} from '../src/scripts/journal/chapter-surveys.mjs';
 
 const noise=new ImprovedNoise(),field=createReliefField((x,y,z)=>noise.noise(x,y,z));

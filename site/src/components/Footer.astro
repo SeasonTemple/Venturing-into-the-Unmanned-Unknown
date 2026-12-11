@@ -1,8 +1,9 @@
 ---
 import Default from '@astrojs/starlight/components/Footer.astro';
+import book from '../generated/home.json';
 // 组件会被打包进 dist/.prerender，不能 import site.config.mjs（它按 import.meta.url 相对路径读 book.config.json）。
 const BASE = import.meta.env.BASE_URL.replace(/\/+$/, '');
-const isJournal = /^ch[0-8A]$/.test(Astro.locals.starlightRoute.entry.id);
+const isJournal = book.chapters.some((c) => c.slug === Astro.locals.starlightRoute.entry.id);
 ---
 
 {!isJournal && <>

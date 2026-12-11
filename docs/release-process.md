@@ -2,14 +2,15 @@
 
 本流程以 `book.config.json` 为章节与版本的唯一真源。版本号形如 `vX.Y.Z`，下文以 `vX.Y.Z` 代指。
 
-相关文件：`.github/workflows/release.yml`（tag 触发建 Release）、`scripts/build_release_artifacts.sh`（`verify` 校验、`build TAG` 产出 `dist/`）、`.github/workflows/pages.yml`（部署在线站点）。
+相关文件：`.github/workflows/release.yml`（tag 触发建 Release）、`scripts/validate.mjs`（全仓一致性校验）、`scripts/build_release_artifacts.sh`（`verify` 校验、`build TAG` 产出 `dist/`）、`.github/workflows/pages.yml`（构建并部署在线站点）。
 
-## 1. 改版本号（两处必须一致）
+## 1. 改版本号（三处必须一致）
 
 1. `book.config.json` 的 `"version"` 改为 `vX.Y.Z`。
-2. `README.md` 的「版本」段改为 `- 版本：**vX.Y.Z**`（保持这个写法，CI 按它匹配）。
+2. `README.md` 的版本行（`版本：**vX.Y.Z**`）与版本徽章同步改为 `vX.Y.Z`。
+3. `CITATION.cff` 的 `version`（可写 `X.Y.Z`）与 `date-released` 同步更新。
 
-`validate-skills.yml` 里的「版本一致性」检查会在两处不一致时失败，所以漏改一处，PR 就会变红。
+`validate-skills.yml` 会调用 `node scripts/validate.mjs` 检查三处版本、章节表、路由表及站点锚点一致性，漏改任一处 PR 就会变红。
 
 ## 2. 写发布说明
 

@@ -1,2 +1,4 @@
 #!/bin/sh
-python scripts/check-commit-privacy.py --history && python scripts/check-commit-privacy.py && python scripts/check-repository-hygiene.py && python scripts/check-repository-hygiene.py --history
+set -e
+PY="$(command -v python3 || command -v python)"
+"$PY" scripts/check-commit-privacy.py --history && "$PY" scripts/check-commit-privacy.py && "$PY" scripts/check-repository-hygiene.py && "$PY" scripts/check-repository-hygiene.py --history

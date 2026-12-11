@@ -1,2 +1,4 @@
 #!/bin/sh
-python scripts/check-commit-privacy.py --staged && python scripts/check-repository-hygiene.py --staged
+set -e
+PY="$(command -v python3 || command -v python)"
+"$PY" scripts/check-commit-privacy.py --staged && "$PY" scripts/check-repository-hygiene.py --staged

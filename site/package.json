@@ -10,6 +10,7 @@
     "sync": "node scripts/sync.mjs",
     "dev": "npm run sync && astro dev",
     "build": "npm run sync && astro build --force && node scripts/verify-assets.mjs",
+    "verify": "node scripts/verify-content.mjs && node scripts/verify-assets.mjs",
     "preview": "astro preview",
     "check:browser": "node scripts/check-browser-suites.mjs"
   },
