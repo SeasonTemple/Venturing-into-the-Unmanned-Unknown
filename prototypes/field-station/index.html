@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <link rel="icon" href="data:," />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>雨后的第一份回传 · 原野观测站</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    :root {
+      color-scheme: light;
+      --ink: #153e39;
+      --muted: #52675d;
+      --paper: #f7f4e7;
+      --teal: #176052;
+      --rust: #994321;
+      --line: #c7c9b4;
+    }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font:
+        1rem/1.65 'Microsoft YaHei UI',
+        'PingFang SC',
+        sans-serif;
+    }
+    button,
+    input {
+      font: inherit;
+      accent-color: var(--teal);
+    }
+    button {
+      color: var(--ink);
+      cursor: pointer;
+      background: #fffdf4;
+      border: 1px solid #7e9481;
+      border-radius: 5px;
+      min-height: 46px;
+      padding: 9px 18px;
+      font-size: 0.96rem;
+      font-weight: 600;
+    }
+    button:hover {
+      background: #e1e8d4;
+    }
+    button.main {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal);
+    }
+    button.main:hover {
+      background: #10483d;
+    }
+    :focus-visible {
+      outline: 3px solid #bc501f;
+      outline-offset: 4px;
+    }
+    #place:focus {
+      outline: none;
+    }
+    .hero {
+      position: relative;
+      height: clamp(290px, 47svh, 610px);
+      overflow: hidden;
+      background: #83d8c4;
+      isolation: isolate;
+    }
+    .hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 56% 82%;
+      display: block;
+      image-rendering: pixelated;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(180deg, #f6ffed55, transparent 45%);
+    }
+    .heading {
+      position: absolute;
+      z-index: 1;
+      top: 8%;
+      left: max(5%, (100% - 1200px)/2);
+      text-shadow: 0 1px 1px #e8ffe7a8;
+    }
+    .kicker,
+    small {
+      font-size: 0.8rem;
+      letter-spacing: 0.09em;
+      font-weight: 600;
+    }
+    .kicker {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .kicker:before {
+      content: '';
+      width: 26px;
+      height: 15px;
+      background:
+        linear-gradient(150deg, transparent 35%, currentColor 36% 51%, transparent 52%) 0 0/12px 100%,
+        linear-gradient(currentColor, currentColor) 0 100%/100% 2px no-repeat;
+    }
+    h1,
+    h2 {
+      font-family: 'Songti SC', 'STSong', SimSun, serif;
+      margin: 0;
+      line-height: 1.3;
+      letter-spacing: 0.02em;
+    }
+    h1 {
+      font-size: clamp(1.8rem, 1.1rem + 2.7vw, 3.8rem);
+      margin-top: 10px;
+    }
+    h2 {
+      font-size: clamp(1.5rem, 1.15rem + 1vw, 2.25rem);
+      margin-top: 8px;
+    }
+    #reset {
+      position: absolute;
+      z-index: 2;
+      right: 4%;
+      top: 8%;
+      background: #eff9e8d9;
+      font-size: 0.85rem;
+      min-height: 42px;
+      border: 1px solid #668d79;
+      padding: 6px 14px;
+    }
+    main {
+      max-width: 1330px;
+      margin: auto;
+      padding: clamp(24px, 4vh, 52px) 5% 22px;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 5%;
+      align-items: start;
+    }
+    main > * {
+      min-width: 0;
+    }
+    p {
+      margin: 12px 0 18px;
+      text-wrap: pretty;
+    }
+    #story {
+      max-width: 34em;
+      color: #344e44;
+      line-height: 1.85;
+    }
+    small {
+      color: var(--teal);
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    #notice {
+      margin: 12px 0 0;
+      color: var(--rust);
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+    #notice:empty {
+      display: none;
+    }
+    #instrument {
+      padding: 16px 20px;
+      border: 1px solid var(--line);
+      background: #f0efdd;
+      box-shadow: 2px 4px 0 #194b3320;
+      position: relative;
+      border-radius: 4px;
+    }
+    .top,
+    .line,
+    footer,
+    .read {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .line {
+      border-top: 1px solid var(--line);
+      padding: 8px 0;
+      font-size: 0.93rem;
+    }
+    .top {
+      font-weight: bold;
+      font-size: 0.96rem;
+      padding-bottom: 10px;
+    }
+    .tag {
+      color: #475f53;
+      font:
+        600 0.8rem/1.5 Consolas,
+        monospace;
+      letter-spacing: 0.04em;
+    }
+    svg {
+      width: 100%;
+      display: block;
+    }
+    svg text {
+      font-family: Consolas, 'Microsoft YaHei', sans-serif;
+    }
+    .meta {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin: 6px 0 0;
+    }
+    b {
+      font-variant-numeric: tabular-nums;
+    }
+    .warm {
+      color: var(--rust);
+    }
+    .read {
+      margin-top: 8px;
+    }
+    .read input {
+      flex: 1;
+      min-width: 0;
+      height: 40px;
+    }
+    .read output {
+      font-size: 1.25rem;
+      font-weight: bold;
+      min-width: 4.2em;
+      text-align: right;
+    }
+    label.pick {
+      display: flex;
+      gap: 12px;
+      min-height: 46px;
+      align-items: center;
+      cursor: pointer;
+      border-top: 1px solid var(--line);
+      padding-block: 8px;
+    }
+    .pick input {
+      width: 20px;
+      height: 20px;
+    }
+    #ledger {
+      max-width: 1330px;
+      margin: auto;
+      padding: 0 5% 22px;
+    }
+    footer {
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+    details {
+      max-width: 100%;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: bold;
+      min-height: 36px;
+      display: list-item;
+    }
+    ol {
+      padding-inline-start: 1.5em;
+      margin: 0 0 16px;
+    }
+    a {
+      color: var(--teal);
+    }
+    #foot {
+      align-self: start;
+      white-space: nowrap;
+    }
+    body[data-mode='field'] .hero {
+      height: clamp(190px, 32svh, 360px);
+    }
+    body[data-mode='field'] .hero img {
+      object-position: 15% 76%;
+      width: 186%;
+      max-width: none;
+    }
+    body[data-mode='field'] .heading {
+      background: #f6f3dbeb;
+      top: auto;
+      bottom: 10%;
+      padding: 12px 20px;
+      border-left: 4px solid #175446;
+    }
+    body[data-mode='field'] h1 {
+      font-size: 1.8rem;
+      margin-top: 3px;
+    }
+    @media (max-width: 800px) {
+      .hero {
+        height: clamp(210px, 49vw, 335px);
+      }
+      .hero img {
+        object-position: 66% 72%;
+      }
+      .heading {
+        top: 16px;
+        left: 5%;
+      }
+      .kicker {
+        font-size: 0.72rem;
+      }
+      h1 {
+        margin-top: 7px;
+      }
+      #reset {
+        top: 8px;
+        right: 3%;
+        min-height: 38px;
+        padding: 5px 10px;
+      }
+      main {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+        padding-block: 20px;
+      }
+      #instrument {
+        padding: 12px 14px;
+      }
+      #story {
+        margin: 9px 0 14px;
+      }
+      button {
+        padding: 9px 13px;
+      }
+      body[data-mode='field'] .hero {
+        height: 155px;
+      }
+      body[data-mode='field'] .heading {
+        padding: 7px 12px;
+      }
+      body[data-mode='field'] h1 {
+        font-size: 1.35rem;
+      }
+      body[data-mode='field'] .hero img {
+        width: 182%;
+        object-position: 20% 76%;
+      }
+      body[data-mode='field'] main {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+      }
+      body[data-mode='field'] #instrument {
+        order: -1;
+      }
+      #foot {
+        font-size: 0.78rem;
+      }
+      footer {
+        flex-wrap: wrap;
+      }
+    }
+    @media (max-width: 480px) {
+      .hero img {
+        object-position: 66% 65%;
+      }
+      .heading {
+        background: linear-gradient(90deg, #dbf5dfbd, transparent);
+        padding: 3px 6px;
+      }
+      h1 {
+        font-size: 1.55rem;
+      }
+      .kicker {
+        font-size: 0.69rem;
+      }
+      .actions {
+        gap: 7px;
+      }
+      button {
+        font-size: 0.9rem;
+      }
+      .line {
+        font-size: 0.88rem;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="field.css" />
+  <link rel="stylesheet" href="approach.css" />
+  <link rel="stylesheet" href="survey.css" />
+  <section id="approach" aria-label="序章，进入无人区">
+    <canvas
+      id="vista"
+      aria-label="原野尽头，一条碎石路越过最后的路牌，通往一座亮着灯的观测站。"
+    ></canvas>
+    <div class="prologue">
+      <div class="kicker">序章　 /　原野边界</div>
+      <h1>迈向无人区</h1>
+    </div>
+    <div id="skyControls">
+      <button id="audioSwitch" aria-pressed="false">环境声关</button
+      ><button id="skip">直达观测站　↗</button><button id="notes" hidden>现场手记</button>
+    </div>
+    <div class="steps">
+      <p id="voice" role="status">过了这块路牌，就只剩前哨的灯了。</p>
+      <button id="enter" disabled>进入无人区　↑</button>
+      <div id="keyHint">WASD 或方向键移动　·　拖动画面环顾　·　Q / E 转身</div>
+      <div id="touchHint">左侧摇杆移动，拖动画面环顾</div>
+    </div>
+    <div id="stick" aria-label="移动摇杆"><i id="thumb"></i></div>
+  </section>
+  <header class="hero">
+    <img src="hero-v04.webp" alt="雨后，维护路从檐下穿过草地，通向河流拐弯处的测点。" />
+    <div class="heading">
+      <div class="kicker">原野观测站　 /　巡测 01</div>
+      <h1 id="title">雨后的第一份回传</h1>
+    </div>
+    <button id="reset" hidden>重来</button>
+  </header>
+  <section id="field" hidden aria-label="原野巡测">
+    <div class="bar">
+      <strong id="identity"></strong><span id="loc" role="status"></span
+      ><button id="resetMap">重来</button>
+    </div>
+    <div id="terrain">
+      <canvas
+        width="480"
+        height="224"
+        tabindex="0"
+        id="map"
+        aria-label="点地图移动，方向键或 WASD 行走，空格停步，靠近后按 E 操作"
+      ></canvas>
+      <div id="pins"></div>
+    </div>
+    <div class="bar hint"><span id="tips"></span><button id="pause">停步</button></div>
+  </section>
+  <main>
+    <section>
+      <small id="where"></small>
+      <h2 id="place" tabindex="-1"></h2>
+      <p id="story"></p>
+      <div id="actions" class="actions"></div>
+      <p id="notice" role="status"></p>
+    </section>
+    <section id="instrument" aria-label="观测材料"></section>
+  </main>
+  <div id="ledger">
+    <footer>
+      <details id="book">
+        <summary id="summary">现场手记</summary>
+        <ol id="entries"></ol>
+        <a
+          href="https://seasontemple.github.io/Venturing-into-the-Unmanned-Unknown/ch4/"
+          target="_blank"
+          rel="noopener"
+          >读《验证》 ↗</a
+        >
+      </details>
+      <span id="foot">雨后 · 午后　 /　原野试玩</span>
+    </footer>
+  </div>
+  <script src="river.js"></script>
+  <script src="desk.js"></script>
+  <script src="game.js"></script>
+  <script src="post.js"></script>
+  <script type="module" src="hike.mjs"></script>
+  <script src="scenes.js"></script>
+</html>

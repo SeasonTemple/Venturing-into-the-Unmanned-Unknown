@@ -45,7 +45,26 @@
       "kind": "production-runtime"
     }
   },
-  "prototypeSources": [],
+  "prototypeSources": [
+    "prototypes/field-station/README.md",
+    "prototypes/field-station/approach.css",
+    "prototypes/field-station/desk.js",
+    "prototypes/field-station/field.css",
+    "prototypes/field-station/game.js",
+    "prototypes/field-station/hike.mjs",
+    "prototypes/field-station/index.html",
+    "prototypes/field-station/outpost.mjs",
+    "prototypes/field-station/post.js",
+    "prototypes/field-station/prairie.mjs",
+    "prototypes/field-station/river.js",
+    "prototypes/field-station/rover.mjs",
+    "prototypes/field-station/scenes.js",
+    "prototypes/field-station/serve.mjs",
+    "prototypes/field-station/shore.mjs",
+    "prototypes/field-station/sound.mjs",
+    "prototypes/field-station/surfaces.mjs",
+    "prototypes/field-station/survey.css"
+  ],
   "retiredHistoryAssets": {
     "docs/images/homepage-art-pack-notebook.webp": {
       "kind": "documentation",

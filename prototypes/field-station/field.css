@@ -1,0 +1,262 @@
+[hidden] {
+  display: none !important;
+}
+#closePost {
+  display: block;
+  width: 100%;
+  image-rendering: pixelated;
+}
+body[data-mode='field'] .hero {
+  display: none;
+}
+#field {
+  max-width: 1220px;
+  margin: auto;
+  padding: 0 20px;
+}
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 50px;
+}
+.bar strong {
+  letter-spacing: 0.05em;
+}
+.bar button {
+  margin-left: auto;
+  min-height: 36px;
+  padding: 4px 13px;
+  font-size: 0.86rem;
+}
+#loc,
+.hint {
+  font-size: 0.86rem;
+  color: #486351;
+}
+.hint {
+  border-bottom: 1px solid #bfc4ac;
+}
+#terrain {
+  position: relative;
+  isolation: isolate;
+  background: #8caf52;
+  overflow: hidden;
+  height: clamp(270px, 49svh, 550px);
+}
+#map {
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: pixelated;
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+#map:focus-visible {
+  outline-offset: -5px;
+}
+#pins button {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  min-height: 32px;
+  padding: 4px 11px;
+  color: #fffeed;
+  border: 1px solid #f5f2ccab;
+  border-radius: 3px;
+  background: #193d34ea;
+  box-shadow: 1px 2px 0 #1d321c60;
+  font-size: 0.89rem;
+  white-space: nowrap;
+  line-height: 1.4;
+}
+#pins button::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -5px;
+  border: 5px solid transparent;
+  border-top-color: #193d34;
+}
+#pins button::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+}
+#pins button:hover,
+#pins button.active {
+  background: #fff8d9;
+  color: #253f2c;
+  border-color: #fff;
+}
+#pins button.active::after,
+#pins button:hover::after {
+  border-top-color: #fff8d9;
+}
+#pins button.got:not(.active) {
+  background: #0c5749;
+}
+#pins button.got span::before {
+  content: '✓ ';
+  color: #e9be47;
+}
+body[data-mode='field'] main {
+  padding-top: 17px;
+  padding-bottom: 15px;
+}
+body[data-mode='field'] #story {
+  line-height: 1.65;
+  margin: 7px 0 12px;
+}
+body[data-mode='field'] h2 {
+  font-size: clamp(1.3rem, 2.1vw, 1.9rem);
+  margin-top: 3px;
+}
+body[data-mode='field'] #instrument {
+  padding: 10px 17px;
+}
+body[data-mode='field'] .line {
+  padding: 4px 0;
+}
+body[data-mode='field'] .top {
+  padding-bottom: 6px;
+}
+#staffView {
+  cursor: ns-resize;
+  touch-action: none;
+  max-height: 260px;
+  background: #50786d;
+}
+.read {
+  margin-top: 4px;
+}
+#pause:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+#instrument button {
+  font-size: 0.86rem;
+  padding: 6px 10px;
+  min-height: 36px;
+}
+body[data-mode='close'] .hero {
+  display: none;
+}
+body[data-mode='close'] main {
+  max-width: 1180px;
+  grid-template-columns: 1fr 1.32fr;
+  padding-top: 8svh;
+}
+body[data-mode='close'] #staffView {
+  max-height: none;
+}
+#instrument .meta {
+  line-height: 1.5;
+}
+#recordPoint {
+  cursor: pointer;
+}
+#recordPoint:focus-visible {
+  outline-offset: -2px;
+}
+#place {
+  overflow-wrap: anywhere;
+}
+#pins button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 2px;
+}
+@media (min-width: 801px) {
+  #terrain {
+    max-height: 44vw;
+  }
+  body[data-mode='field'] main,
+  #ledger {
+    max-width: 1220px;
+    padding-inline: 24px;
+  }
+}
+@media (max-width: 800px) {
+  #terrain {
+    height: clamp(245px, 58vw, 355px);
+  }
+  #field {
+    padding: 0;
+  }
+  .bar {
+    padding-inline: 4%;
+    gap: 10px;
+    min-height: 46px;
+    font-size: 0.85rem;
+  }
+  #loc,
+  .hint {
+    font-size: 0.78rem;
+  }
+  #pins button {
+    font-size: 0.8rem;
+    padding: 5px 9px;
+  }
+  body[data-mode='field'] #instrument {
+    order: 0;
+  }
+  body[data-mode='field'] main {
+    gap: 14px;
+    padding-top: 12px;
+  }
+  body[data-mode='close'] main {
+    padding-top: 24px;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  body[data-mode='close'] #instrument {
+    grid-row: 1;
+  }
+  #place {
+    font-size: 1.38rem;
+  }
+  #foot {
+    white-space: normal;
+  }
+  #tips {
+    max-width: 80%;
+  }
+}
+@media (max-width: 480px) {
+  .hero img {
+    object-position: 69% 75%;
+  }
+  .bar button {
+    padding: 4px 9px;
+    flex-shrink: 0;
+  }
+  #pins button {
+    font-size: 0.76rem;
+    padding: 5px 7px;
+  }
+  .heading {
+    top: 11px;
+  }
+  .bar strong {
+    letter-spacing: 0;
+    flex-shrink: 0;
+  }
+  #reset {
+    top: auto;
+    bottom: 10px;
+  }
+  #terrain {
+    height: 250px;
+  }
+  body[data-mode='field'] #story {
+    font-size: 0.92rem;
+  }
+}
+@media (max-width: 360px) {
+  #pins button {
+    padding-inline: 4px;
+  }
+  #loc {
+    font-size: 0.7rem;
+  }
+}

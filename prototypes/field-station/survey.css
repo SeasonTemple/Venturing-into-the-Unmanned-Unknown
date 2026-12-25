@@ -1,0 +1,430 @@
+body.survey {
+  background: #112e27;
+  --sheet: #faf7e9f7;
+}
+.survey .hero,
+.survey .prologue,
+.survey .steps,
+.survey #skip,
+.survey #terrain,
+.survey:not(.reading) #ledger,
+.survey:not([data-mode='field']) #stick,
+.survey.remote #stick {
+  display: none;
+}
+.survey #approach {
+  position: fixed;
+  inset: 0;
+  height: 100dvh;
+}
+.survey #approach::after {
+  background: linear-gradient(180deg, #1730292b, transparent 16%, transparent 64%, #16372a66);
+}
+.survey #skyControls {
+  right: 2vw;
+  top: 18px;
+}
+.survey #skyControls button,
+.survey #field button {
+  color: #fefce9;
+  background: #173d35e6;
+  border: 1px solid #edebca88;
+  min-height: 38px;
+  padding: 5px 13px;
+  font-size: 0.85rem;
+}
+.survey #skyControls button:hover,
+.survey #field button:hover {
+  background: #285842;
+}
+.survey #skyControls #audioSwitch[aria-pressed='true'] {
+  background: #fff5cf;
+  color: #203e31;
+}
+.survey main {
+  position: fixed;
+  bottom: 3.5vh;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(94%, 1080px);
+  padding: 22px 26px;
+  align-items: center;
+  gap: 4%;
+  border-radius: 6px;
+  background: var(--sheet);
+  max-height: calc(100dvh - 92px);
+  overflow: auto;
+  box-shadow: 0 8px 38px #14261945;
+  z-index: 5;
+}
+.survey h2 {
+  font-size: 1.85rem;
+}
+.survey main #story {
+  font-size: 0.95rem;
+  margin: 9px 0 16px;
+  line-height: 1.7;
+}
+.survey #instrument {
+  padding: 12px 16px;
+  box-shadow: none;
+}
+.survey .actions {
+  gap: 8px;
+}
+.survey .actions button {
+  padding: 7px 14px;
+  min-height: 42px;
+}
+.survey #instrument svg:not(#staffView) {
+  max-height: 145px;
+}
+.survey #ledger {
+  position: fixed;
+  z-index: 10;
+  top: 72px;
+  right: 2vw;
+  width: min(94%, 440px);
+  padding: 14px 22px;
+  background: var(--paper);
+  border: 1px solid #b29e6b;
+  max-height: 70dvh;
+  overflow: auto;
+  border-radius: 5px;
+  box-shadow: 0 14px 36px #18292250;
+}
+.survey footer {
+  border: 0;
+  padding: 0;
+  display: block;
+  font-size: 0.94rem;
+}
+.survey #foot {
+  display: none;
+}
+.survey summary {
+  font-size: 1.1rem;
+  color: var(--ink);
+}
+.survey #field {
+  position: fixed;
+  top: 18px;
+  left: 2vw;
+  width: 96vw;
+  max-width: none;
+  padding: 0;
+  pointer-events: none;
+  color: white;
+  z-index: 2;
+}
+.survey #field button {
+  pointer-events: auto;
+}
+.survey .bar {
+  justify-content: flex-start;
+  min-height: 38px;
+  gap: 12px;
+  font-size: 0.92rem;
+  text-shadow: 0 1px 3px #182421;
+}
+.survey #loc {
+  color: #fffbe5;
+}
+.survey .bar:first-child {
+  background: #163e34e8;
+  border-radius: 4px;
+  width: fit-content;
+  padding: 0 0 0 14px;
+}
+.survey #resetMap {
+  margin-left: 4px;
+}
+.survey #field .hint {
+  margin-top: 8px;
+  border: 0;
+}
+.survey #tips {
+  background: #214336bb;
+  padding: 3px 9px;
+  border-radius: 3px;
+  color: #fffbed;
+}
+.survey #pause {
+  margin: 0;
+}
+.survey #pause:disabled {
+  display: none;
+}
+.survey #pins {
+  position: fixed;
+  bottom: 22px;
+  display: flex;
+  left: 50%;
+  transform: translateX(-50%);
+  gap: 6px;
+  justify-content: center;
+  white-space: nowrap;
+  width: max-content;
+  max-width: 98vw;
+}
+.survey #field #pins button {
+  position: static;
+  transform: none;
+  padding: 7px 21px;
+  border-radius: 4px;
+  min-height: 42px;
+  background: #122e2bf0;
+  box-shadow: 0 3px 8px #18322036;
+}
+.survey #field #pins button::before,
+.survey #field #pins button::after {
+  display: none;
+}
+.survey #field #pins button:is(.active, .headingTo, :hover) {
+  background: #fff1bd;
+  color: #244132;
+}
+.survey[data-mode='field'] main {
+  width: min(94%, 950px);
+  bottom: 80px;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: #112e29dc;
+  color: white;
+  pointer-events: none;
+  max-height: 44dvh;
+}
+.survey[data-mode='field'] main > section:first-child {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  flex: 1;
+  column-gap: 12px;
+}
+.survey[data-mode='field'] main:has(#actions:not(:empty)) {
+  pointer-events: auto;
+}
+.survey[data-mode='field'] main small,
+.survey[data-mode='field'] #instrument .meta,
+.survey[data-mode='field'] main .tag {
+  color: #dce7cf;
+}
+.survey[data-mode='field'] main small {
+  display: none;
+}
+.survey[data-mode='field'] main h2 {
+  font-size: 1.23rem;
+  margin: 0;
+}
+.survey[data-mode='field'] main #story {
+  color: #e9efda;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  margin: 5px 0 0;
+}
+.survey[data-mode='field'] main #actions {
+  grid-column: 2;
+  grid-row: 1/3;
+  max-width: 263px;
+  justify-content: end;
+}
+.survey[data-mode='field'] main button {
+  color: #173d35;
+  background: #f0efdc;
+  font-size: 0.85rem;
+}
+.survey[data-mode='field'] main button.main {
+  background: #ffe6a2;
+}
+.survey[data-mode='field'] main button:hover {
+  background: white;
+}
+.survey[data-mode='field'] #instrument {
+  background: none;
+  border: 0;
+  padding: 0 0 0 16px;
+  border-left: 1px solid #ffffff3b;
+  width: 204px;
+  flex-shrink: 0;
+}
+.survey[data-mode='field'] #instrument .line {
+  font-size: 0.76rem;
+  padding: 1px 0;
+  line-height: 1.4;
+  border: 0;
+}
+.survey[data-mode='field'] #instrument .top,
+.survey[data-mode='field'] #instrument .meta:has(+ .meta) {
+  display: none;
+}
+.survey[data-mode='field'] #instrument .meta {
+  font-size: 0.76rem;
+  margin: 1px 0;
+}
+.survey[data-mode='field'] :is(.warm, #notice) {
+  color: #ffd384;
+}
+.survey[data-mode='close'] main {
+  bottom: 50%;
+  transform: translate(-50%, 50%);
+  width: min(94%, 950px);
+  padding: 24px;
+}
+.survey[data-mode='close'] #approach:after {
+  background: #102c2863;
+}
+@media (pointer: coarse), (max-width: 720px) {
+  .survey #stick {
+    bottom: calc(36dvh + 2px);
+    left: 12px;
+  }
+}
+@media (max-width: 800px) {
+  .survey #field {
+    top: 10px;
+    left: 10px;
+  }
+  .survey #skyControls {
+    top: 10px;
+    right: 10px;
+    gap: 4px;
+  }
+  .survey #skyControls button,
+  .survey #field button {
+    min-height: 36px;
+    font-size: 0.76rem;
+    padding: 4px 8px;
+  }
+  .survey #field .bar:first-child {
+    padding: 0 0 0 8px;
+    gap: 6px;
+    font-size: 0.76rem;
+    min-height: 36px;
+  }
+  .survey #field .bar {
+    padding: 0;
+  }
+  .survey #tips {
+    display: none;
+  }
+  .survey #field #pins button {
+    font-size: 0.82rem;
+    padding: 5px clamp(8px, 3vw, 18px);
+  }
+  .survey #pins {
+    gap: 4px;
+    bottom: 12px;
+  }
+  .survey main,
+  .survey[data-mode='close'] main {
+    width: 95%;
+    padding: 15px;
+    gap: 12px;
+    bottom: 12px;
+    transform: translateX(-50%);
+    max-height: calc(100dvh - 72px);
+  }
+  .survey main h2 {
+    font-size: 1.36rem;
+    margin-top: 3px;
+  }
+  .survey main #story {
+    font-size: 0.86rem;
+    line-height: 1.6;
+    margin: 6px 0 10px;
+  }
+  .survey .actions button {
+    padding: 6px 11px;
+    font-size: 0.82rem;
+  }
+  .survey #instrument {
+    padding: 9px 12px;
+  }
+  .survey #instrument svg:not(#staffView) {
+    max-height: 105px;
+  }
+  .survey #instrument .line,
+  .survey #instrument .top,
+  .survey #instrument .meta {
+    font-size: 0.79rem;
+    padding: 3px 0;
+  }
+  .survey[data-mode='field'] main {
+    width: 95%;
+    bottom: 64px;
+    padding: 11px 14px;
+    gap: 4px;
+    display: block;
+    max-height: 33dvh;
+    pointer-events: auto;
+  }
+  .survey[data-mode='field'] main > section:first-child {
+    display: block;
+  }
+  .survey[data-mode='field'] main #actions {
+    max-width: none;
+    justify-content: start;
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .survey[data-mode='field'] main button {
+    padding: 5px 9px;
+    font-size: 0.77rem;
+    min-height: 38px;
+  }
+  .survey[data-mode='field'] main #story {
+    font-size: 0.77rem;
+  }
+  .survey[data-mode='field'] #instrument {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 14px;
+    border: 0;
+    padding: 5px 0 0;
+  }
+  .survey[data-mode='field'] #instrument .line {
+    font-size: 0.69rem;
+  }
+  .survey[data-mode='field'] #instrument .meta {
+    grid-column: 1/-1;
+  }
+  .survey[data-mode='field'] #instrument .top {
+    display: none;
+  }
+  .survey #loc {
+    font-size: 0.74rem;
+  }
+}
+@media (max-width: 520px) {
+  .survey #field .bar:first-child {
+    font-size: 0.71rem;
+  }
+  .survey #field #resetMap {
+    position: fixed;
+    top: 54px;
+    right: 10px;
+  }
+  .survey .bar:first-child #loc {
+    padding-right: 8px;
+  }
+}
+@media (max-height: 560px) {
+  .survey[data-mode='field'] main {
+    max-height: 30vh;
+    bottom: 58px;
+  }
+  .survey #pins {
+    bottom: 7px;
+  }
+  .survey[data-mode='field'] main #story,
+  .survey[data-mode='field'] #instrument {
+    display: none;
+  }
+  .survey #stick {
+    bottom: 36%;
+  }
+}
