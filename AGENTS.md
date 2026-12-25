@@ -10,6 +10,10 @@
 - If private data is found, stop publishing, preserve unrelated work and report the scope. A new commit does not erase leaked history. Remote history rewriting requires explicit user authorization.
 - Never claim remote caches, pull-request refs or existing clones were erased merely because branches/tags were rewritten.
 
+## Field station game
+
+For game design, art, or prototype work, read [the project skill](docs/game/unmapped-field-station/SKILL.md) and [the outline](docs/game/outline.md). The production direction is 2D. Keep the standalone 3D prototype for workflow tests. Book chapter skills are separate.
+
 ## Existing production gate
 
 `load-sequence-v01` is withdrawn. Until the complete static character passes review, do not generate action frames/videos or integrate the character into the homepage. Preserve the user's confirmation that the current static baseline's limbs and overall anatomy look normal and complete.
