@@ -27,6 +27,18 @@ const references = {
   'contact.png': [958307750, 'ba4a4cce9b9816c5ac8f50d2fec160e1444e5b6475ee881ee161d1d310135d26'],
 };
 
+// Review evidence only. The layered identity source and the loaded still are distinct.
+const character = {
+  'actor-front.png': [958484108, '50dca05a7f13dd95e42ba2993094752215ee94b868924be79c148b66374c93af'],
+  'actor-source.ora': [958484124, '3e5812f278e2a4acdc70be2469c60bd3ac393dd7f61f5b5855ec3e3c366761cf'],
+  'loaded-still-edit01.jpg': [958484101, '1c05327d73f622d1a499d4b718d624154d0b7a53d5452f57990af6ec164d55cf'],
+};
+const cutoutReview = {
+  'p0-loaded-down.png': [958484093, '70bd74334594e2d4397469b8de6d4185ccb2f36c499a368b6f578b533ff603e0'],
+  'p0-loaded-down-104.png': [958484086, '9f692913fa618dd1c04eaa57528e63794069ff5f83cb9a1eb4ef321ae0920e9c'],
+  'p0-loaded-down.ora': [958484165, '44a11f4d8ccacb93d46be24b4ab3e1e7953c651cbc66a03fdad8e688d37d8494'],
+};
+
 function restore(directory, files) {
   const missing = [];
   const hash = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -60,6 +72,10 @@ if (process.argv.includes('--restore')) {
   restore(new URL('../../.scratch/pines/', here),
     Object.fromEntries(plates.map(id => [id + '.png', paintings[id]])));
   restore(new URL('../../.scratch/field-references/', here), references);
+  const actor = new URL('../../.scratch/field-character/', here);
+  restore(actor, character);
+  restore(new URL('v16a-review/', actor), cutoutReview);
+  console.log('交接资料已校验。人物评审进度见 docs/game/handoff.md，以下构建仅复现旧版。');
 }
 
 const available=plates.every(id=>existsSync(new URL(art(id),here)));

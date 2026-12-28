@@ -4,7 +4,7 @@
 
 **「檐下到水弯」连续探索尚未开工。以下入口均为旧版玩法验证。**
 
-换电脑时，使用有仓库推送权限的账号登录 GitHub CLI，在仓库根目录运行 `node prototypes/field-station/build-together.mjs --restore`。命令会校验并恢复五幅场景与三份独立参考，再构建旧版。详见[交接说明](../../docs/game/handoff.md)。
+换电脑时，使用有仓库推送权限的账号登录 GitHub CLI，在仓库根目录运行 `node prototypes/field-station/build-together.mjs --restore`。命令会校验并恢复五幅场景、三份独立参考和六份人物资料，再构建旧版。人物和参考图不参与构建。先读[交接说明与人物评审进度](../../docs/game/handoff.md)。
 
 ## 松林来信 · 本地评审
 
