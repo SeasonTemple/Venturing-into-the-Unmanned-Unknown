@@ -2,13 +2,17 @@
 
 [下一次交接](../../docs/game/handoff.md) · [项目基线](../../docs/game/outline.md) · [同行规则](../../docs/game/gameplay.md) · [技术设计](../../docs/game/engineering.md) · [试玩方法](../../docs/game/playtest.md)
 
+**「檐下到水弯」连续探索尚未开工。以下入口均为旧版玩法验证。**
+
+换电脑时，使用有仓库推送权限的账号登录 GitHub CLI，在仓库根目录运行 `node prototypes/field-station/build-together.mjs --restore`。命令会校验并恢复五幅场景与三份独立参考，再构建旧版。详见[交接说明](../../docs/game/handoff.md)。
+
 ## 松林来信 · 本地评审
 
 打开已构建的 `.scratch/output/field-station-together.html`，选「松林来信」。点地面走动，点路口换景，选「让车探林」后可以自己走另一条路。J 打开手记，空格叫停车。
 
 本地构建还需 `.scratch/pines/` 下的 `mill.png`、`bell.png`、`kite.png`、`dome.png` 和 `evening.png`。这些试稿与离线包均未入库。没有完整试稿时，下方命令仅提供「逐迹原野」和「第一次同行」。
 
-## 在新设备上继续
+## 离线构建旧版
 
 检出 `feat/field-station-preview` 后，在仓库根目录用 Node.js 24 运行一条命令。无需安装站点依赖、下载素材或启动服务器。
 

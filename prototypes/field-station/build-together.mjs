@@ -1,7 +1,9 @@
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { BASE, ORIGIN, cfg, chapterSlug } from '../../site/site.config.mjs';
 
-// Only the output lives outside the source tree. No local server or bundler.
+// The normal build stays offline. Only an explicit restore needs GitHub CLI.
 const here = new URL('.', import.meta.url);
 const read = path => readFileSync(new URL(path, here), 'utf8').replaceAll('\r\n', '\n');
 const dataUrl = (type, bytes) => 'data:' + type + ';base64,' + bytes.toString('base64');
@@ -9,8 +11,57 @@ const image = path => dataUrl('image/' + path.split('.').pop(), readFileSync(new
 const meadow = '../../site/public/meadow/';
 const book = ORIGIN + BASE;
 // Local review plates are deliberately excluded from the tracked tree.
-const plates=['mill','dome','bell','kite','evening'];
+const paintings = {
+  mill: [958281093, '15c117f860d3ac3b0463c7397bb5523ad76cb4f47d4f3d64a07f5acba99e42b0'],
+  dome: [958281101, '11e4866e36922d35111b2742e88fc315fcad95d080ca820ac2d39261848afbb4'],
+  bell: [958281109, '20799ba7a10f7f569ad535545a657367e1f9336b24ccbd68c32cd6ce8fda06ad'],
+  kite: [958281102, '3545b21fe75937bbe17c965a93931fdae83a30764d17001579cfa21b415b4481'],
+  evening: [958281037, '42ea0f79a5c0ffef5d6234d3073199083ed8eee32a7cc2449f29415a6609a13a'],
+};
+const plates = Object.keys(paintings);
 const art=id=>'../../.scratch/pines/'+id+'.png';
+// These studies stay separate from the scenes bundled into the game.
+const references = {
+  'atmosphere-20261102.jpeg': [958307714, 'cc262dd4ced41928ff3fb2b240fa3b136138bdba31027e75fa09c586c574edde'],
+  'cover-6.jpg': [958307767, '180f1ae9dec014c1e744ed2f94c9d9d6d323586cb78617d1ca6fc0a9f5efbfe4'],
+  'contact.png': [958307750, 'ba4a4cce9b9816c5ac8f50d2fec160e1444e5b6475ee881ee161d1d310135d26'],
+};
+
+function restore(directory, files) {
+  const missing = [];
+  const hash = bytes => createHash('sha256').update(bytes).digest('hex');
+  for (const [name, [asset, expected]] of Object.entries(files)) {
+    const path = new URL(name, directory);
+    if (!existsSync(path)) missing.push({name, path, asset, expected});
+    else if (hash(readFileSync(path)) !== expected) {
+      throw new Error(name + ' 与交接原图不同。已保留本地文件，请先另存后再恢复。');
+    }
+  }
+  // Check the whole download before writing anything. Never overwrite local edits.
+  const pending = missing.map(({name, path, asset, expected}) => {
+    console.log('正在恢复 ' + name);
+    const endpoint = 'repos/SeasonTemple/Venturing-into-the-Unmanned-Unknown/releases/assets/' + asset;
+    let bytes;
+    try {
+      bytes = execFileSync('gh', ['api', '--hostname', 'github.com', endpoint,
+        '-H', 'Accept: application/octet-stream'], {maxBuffer: 8 * 1024 * 1024, timeout: 120000});
+    } catch {
+      throw new Error('无法下载 ' + name + '。请检查 GitHub CLI、gh auth status、网络与仓库草稿访问权限。');
+    }
+    if (hash(bytes) !== expected) throw new Error(name + ' 的 SHA-256 校验失败，未写入。');
+    return {path, bytes};
+  });
+  mkdirSync(directory, {recursive: true});
+  for (const {path, bytes} of pending) writeFileSync(path, bytes, {flag: 'wx'});
+  console.log(Object.keys(files).length + ' 份文件校验通过，已恢复 ' + pending.length + ' 份。');
+}
+
+if (process.argv.includes('--restore')) {
+  restore(new URL('../../.scratch/pines/', here),
+    Object.fromEntries(plates.map(id => [id + '.png', paintings[id]])));
+  restore(new URL('../../.scratch/field-references/', here), references);
+}
+
 const available=plates.every(id=>existsSync(new URL(art(id),here)));
 const data = {
   pines:available?Object.fromEntries(plates.map(id=>[id,image(art(id))])):null,
@@ -46,7 +97,7 @@ let html = read('together.html').replace(/__[A-Z]+__|\/\* [A-Z]+ \*\//g, key => 
   return parts[key];
 });
 if(!available){
-  console.log('Local review paintings absent. Building the two baseline trials only.');
+  console.log('Local review paintings absent. Building the two baseline trials only. 如需完整交接，请加 --restore。');
   html=html.replace('松林来信</title>','逐迹原野</title>');
 }
 const output = '.scratch/output/field-station-together.html';
