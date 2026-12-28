@@ -12,7 +12,9 @@
 
 ## Field station game
 
-For game design, art, or prototype work, read [the project skill](docs/game/unmapped-field-station/SKILL.md) and [the outline](docs/game/outline.md). The production direction is 2D. Keep the standalone 3D prototype for workflow tests. Book chapter skills are separate.
+For field station work, start with the [project skill](docs/game/unmapped-field-station/SKILL.md) and [current plan](docs/game/outline.md). Use the [art skill](docs/game/field-station-art/SKILL.md) for visual work and the [engineering skill](docs/game/field-station-engineering/SKILL.md) for implementation or tests. These are local project instructions, separate from the book's chapter skills.
+
+The homepage painting is the starting location. Keep the person, four-wheel rover and meadow continuous when testing new 2D gameplay. Preserve the standalone 3D survey and R1 checks as controls. Run `node --test scripts/scout.test.mjs scripts/field-station.test.mjs`. Reading must stay available independently of game progress.
 
 ## Existing production gate
 
