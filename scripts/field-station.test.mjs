@@ -6,6 +6,11 @@ import { runInNewContext } from 'node:vm';
 import { review } from '../prototypes/field-station/admission.mjs';
 import { createStation } from '../prototypes/field-station/handoff.mjs';
 
+import { expedition, places, path as fieldPath, water } from '../prototypes/field-station/expedition.mjs';
+import { makeDay, rank, sense, count } from '../prototypes/field-station/traces.mjs';
+import { grove, chooseTrail } from '../prototypes/field-station/grove.mjs';
+import { createScout, trial } from '../prototypes/field-station/scout.mjs';
+
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 
 test('项目指引能追到现有文件，手记所引章节与书籍配置一致', () => {
@@ -426,5 +431,215 @@ test('旧工位 · 固定采集路线在四种现场均可写入，旧桩无法�
     assert.equal(decide(index, ['face', 'side'], choice), '');
     assert.equal(decide(index, ['meter'], choice), '');
     assert.equal(decide(index, pair, 'hold'), 'hold');
+  }
+});
+
+const survey = state => expedition({createScout, trial},state);
+function travel(g, until = () => !g.active && !g.route.me.length) {
+  for(let i=0;i<1500&&!until();i++)g.tick(.09);
+  assert.ok(until(),'路线没有收敛');
+}
+function teachAtStake(g) {
+  g.walk(places.stake);g.send('stake');travel(g);
+  assert.ok(g.teach());
+}
+test('分头行动 · 人能在轻试与承重之间传信，车独立过河，坡后照片来自车',()=>{
+  const run=send=>{
+    const g=survey();
+    assert.equal(g.send('north'),false);
+    g.send('hill');g.walk(places.shed);
+    travel(g,()=>g.probing&&!g.route.me.length);
+    assert.ok(g.study());
+    if(send)assert.ok(g.transmit());
+    g.walk(places.vane);travel(g);
+    assert.ok(g.near('me','vane')&&g.near('car','hill'));
+    assert.equal(g.state.facts.photo,'car');
+    return g;
+  };
+  const early=run(true),alone=run(false);
+  assert.equal(early.state.failures,1);
+  assert.equal(alone.state.failures,2);
+  assert.ok(!early.state.events.some(row=>row.site==='长苔石板'));
+  assert.ok(alone.state.events.some(row=>row.site==='长苔石板'&&!row.passed));
+  assert.ok(alone.transmit());
+  assert.equal(alone.state.failures,2);
+  assert.equal(early.transmit(),false);
+});
+test('旧桩示范加试车单 · 没有误压，停在河中撤回，恢复时不越权续走',()=>{
+  const g=survey();
+  assert.equal(g.teach(),false);teachAtStake(g);
+  g.walk(places.shed);travel(g);g.study();g.transmit();
+  g.send('hill');travel(g,()=>water(g.state.who.car));
+  assert.equal(g.state.failures,0);
+  assert.deepEqual(g.state.checked,[61]);
+  const copy=survey(structuredClone(g.state));
+  assert.ok(!water(copy.state.who.car));assert.equal(copy.active,null);
+  assert.equal(copy.title(),g.title());
+  g.cancel();travel(g);
+  assert.ok(!water(g.state.who.car));assert.equal(g.state.facts.photo,undefined);
+  assert.ok(g.send('hill'));travel(g);
+  assert.equal(g.state.failures,0);
+});
+test('轻试时换任务不虚构通行记录，徒步也能拍照',()=>{
+  const g=survey();
+  g.send('hill');travel(g,()=>g.probing);
+  assert.ok(!g.send('shed'));g.cancel();
+  g.walk(places.hill);travel(g);
+  assert.equal(g.state.events.length,0);
+  assert.equal(g.state.facts.photo,'me');
+  assert.equal(g.mark('north'),true);
+  assert.equal(g.state.pin,'north');
+  assert.equal(g.state.visits.hill,'me');
+});
+test('自由寻路 · 离路发现、仅供人用的渡绳、风标和旧桥确实改变了行程',()=>{
+  const g=survey();
+  assert.equal(g.walk([54,1]),false);
+  assert.ok(!g.known('kite'));
+  g.walk(places.vane);travel(g);assert.equal(g.align('西'),false);
+  g.walk(places.north);const detour=g.route.me.length;
+  g.walk(places.kite);travel(g);assert.ok(g.state.facts.rope);
+  g.walk(places.vane);travel(g);g.walk(places.north);
+  assert.ok(g.route.me.length<detour);
+  assert.ok(g.route.me.some(p=>water(p)&&p[1]===19));
+  const other=survey();other.send('hill');other.walk(places.vane);travel(other);
+  assert.equal(other.align('东'),false);assert.ok(other.align('西'));
+  other.walk(places.north);
+  assert.ok(other.route.me.length<detour);
+  assert.ok(other.route.me.some(p=>water(p)&&p[1]===28));
+  assert.ok(!fieldPath(places.home,places.hill));
+});
+test('无地名探点 · 镜架和车必须分别到位，信号只能由实际回传解锁',()=>{
+  const g=survey();
+  assert.ok(!g.scoutPoint([54,1]));assert.ok(!g.known('prism'));
+  assert.ok(g.scoutPoint(places.prism));g.walk(places.hill);travel(g);
+  assert.ok(g.known('prism'));assert.ok(g.state.facts.lens);
+  g.walk(places.north);travel(g);
+  assert.ok(!g.tune(0));assert.equal(g.state.signal,null);
+  assert.ok(!g.send('relay'));assert.ok(g.send('south'));
+  travel(g,()=>g.near('car','south'));assert.ok(!g.tune(0));
+  travel(g);assert.ok(!g.tune(0));
+  for(let i=0;i<8&&!g.state.facts.signal;i++)g.tune(1);
+  assert.ok(g.state.facts.signal);assert.equal(g.state.signal,4);
+  assert.ok(g.send('relay'));travel(g);assert.equal(g.state.facts.done,'car');
+  assert.equal(survey(structuredClone(g.state)).state.facts.done,'car');
+});
+
+const outing = (seed,day=1) => expedition({createScout,trial},null,makeDay(seed,day));
+function advanceScene(g,done){
+  for(let i=0;i<2400&&!done();i++)g.tick(.05);
+  assert.ok(done(),'没有到达预期的现场');
+}
+test('松林来信 · 选路避开同伴，公开线索能改变下一步',()=>{
+  const chart={here:'bend',visited:['bend'],verified:[],hints:{}};
+  assert.equal(chooseTrail({...chart,friend:'mill'}).next,'ford');
+  assert.equal(chooseTrail({...chart,friend:'ford'}).next,'mill');
+  assert.equal(chooseTrail({...chart,hints:{east:'一道金光'}}).next,'ford');
+});
+test('松林来信 · 远处的反光不能直接入册，途中叫停后保留现场',()=>{
+  const g=grove(103);
+  assert.equal(g.order('dock'),false);
+  g.order('search');
+  advanceScene(g,()=>!!g.s.car.to?.verify);
+  assert.equal(g.s.photos.length,0);
+  g.order('stay');
+  const resumed=grove(0,structuredClone(g.s));
+  for(let i=0;i<150;i++)resumed.tick(.05);
+  assert.deepEqual(resumed.s.car,g.s.car);
+  assert.equal(resumed.s.photos.length,0);
+  resumed.order('search');
+  advanceScene(resumed,()=>resumed.docked());
+  assert.ok(resumed.s.photos.some(p=>resumed.image(p.id)==='dome'));
+});
+test('松林来信 · 六种布局都能分头完成，归档有来源，人车和供电缺一不可',()=>{
+  const layouts=new Set();
+  for(let i=0;i<60;i++){
+    const g=grove(i*1587353);
+    layouts.add(JSON.stringify(g.s.rooms));
+    g.travel('mill');g.order('search');
+    advanceScene(g,()=>g.docked());
+    assert.equal(g.s.me.room,'mill');
+    assert.equal(g.finish(false),false);
+    g.use();advanceScene(g,()=>g.s.power);
+    const dest=g.site('dome');
+    assert.ok(g.travel(dest));advanceScene(g,()=>!g.s.me.to);
+    g.use();advanceScene(g,()=>!g.s.me.to);
+    assert.equal(g.finish(true),false);
+    g.order('follow');assert.equal(g.finish(false),false);
+    g.order('dock');
+    assert.ok(g.finish(false));
+    assert.equal(g.finish(false),false);
+    assert.equal(new Set(g.s.verified).size,g.s.photos.length);
+    assert.ok(g.s.photos.every(p=>g.s.logs.some(e=>e.photo===p.id&&e.who==='车')));
+  }
+  assert.equal(layouts.size,6);
+});
+test('近看才能排除误报，同一条观察不重复入簿',()=>{
+  const d=makeDay(710);
+  const [id,echo]=Object.entries(d.truth).find(([,r])=>!r.real);
+  const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+  sense(d,d.sectors[id].p,'me',dist);
+  assert.equal(d.sectors[id].sign.kind,echo.kind);
+  assert.ok(!d.sectors[id].find);
+  sense(d,echo.pos,'car',dist);sense(d,echo.pos,'me',dist);
+  assert.equal(d.misses,1);
+  assert.equal(count(d),0);
+  assert.equal(d.sectors[id].find.actor,'car');
+});
+test('公开迹象会改变选点，避开人正去的地方和越界的线索',()=>{
+  const chart=[{p:[1,1]},{p:[60,1]}];
+  const args={pos:[0,1],goal:'sky',bank:null,season:1,
+    dist:(a,b)=>Math.abs(a[0]-b[0]),right:([x])=>x>50};
+  assert.equal(rank(chart,args).id,0);
+  chart[1].sign={kind:'sky',pos:[61,1]};
+  assert.equal(rank(chart,args).id,1);
+  assert.equal(rank(chart,{...args,bank:false}).id,0);
+  assert.equal(rank(chart,{...args,friend:[60,1]}).id,0);
+});
+test('只走本岸，自由巡察能返回原位，主动召回和停车都生效',()=>{
+  const g=outing(2);
+  g.scoutPoint([32,43]);travel(g);
+  assert.ok(g.release('',true));travel(g);
+  assert.ok(g.state.valley.plans.every(p=>p.id<5));
+  assert.equal(g.state.events.length,0);
+  assert.deepEqual(g.state.who.car,[32,43]);
+  assert.ok(g.release('',false));g.tick(.09);
+  assert.ok(g.returnToStart());travel(g);
+  assert.deepEqual(g.state.who.car,[32,43]);
+  assert.ok(g.release('',false));g.cancel();g.tick(.09);
+  assert.equal(g.auto,null);assert.equal(g.active,null);
+});
+test('人到场才能扫一岸，回传的信号不等于实测，重载后不能再扫',()=>{
+  const g=outing(7,1);
+  assert.ok(!g.scan('well',true));
+  g.walk(places.stake);travel(g);
+  const n=g.count('well');
+  assert.ok(g.scan('well',true));
+  assert.equal(g.count('well'),n);
+  assert.equal(g.state.valley.sectors.slice(5).filter(c=>c.sign?.kind==='well').length,2);
+  assert.ok(!survey(structuredClone(g.state)).scan('well',false));
+  assert.ok(g.release('well',false));travel(g);
+  assert.equal(g.count('well'),2);
+});
+test('三个天气下按主题自主核查、返航，设备由人启用且一日只能一次',()=>{
+  for(const day of [1,2,3])for(const goal of ['bird','well','sky']){
+    const g=outing(1771*day,day),d=g.state.valley;
+    assert.ok(g.release(goal,false));travel(g);
+    assert.equal(g.count(goal),2);
+    assert.deepEqual(g.state.who.car,[20,44]);
+    assert.equal(d.project,null);
+    assert.equal(g.tomorrow(),null);
+    const answer=d.answers[goal];
+    assert.ok(d.choices[goal].includes(answer));
+    assert.ok(!g.resolve(goal,answer));
+    g.walk(places[g.topics[goal].home]);travel(g);
+    assert.ok(!g.resolve(goal,'?'));
+    assert.ok(g.resolve(goal,answer));assert.ok(!g.resolve(goal,answer));
+    const next=survey(g.tomorrow()),v=next.state.valley;
+    assert.equal(v.day,day+1);assert.equal(v.prior,goal);
+    assert.equal(v.album[0].project,goal);assert.notEqual(v.seed,d.seed);
+    assert.equal(count(v),0);
+    assert.equal(!!next.state.facts.bridge,goal==='well');
+    if(goal==='sky')assert.equal(v.sectors.filter(c=>c.sign).length,8);
+    if(goal==='bird')assert.ok(v.sectors.filter(c=>c.sign).length>=3);
   }
 });

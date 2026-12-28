@@ -2,6 +2,10 @@ import { createMeadowMotion } from '../../site/src/scripts/meadow/meadow-motion.
 import { ambience } from './sound.mjs';
 import { createScout, trial, describe } from './scout.mjs';
 import { vehicle, paintVehicle, placeVehicle } from './companion.mjs';
+import { expedition, places, W, H, distance, xy, river, crossings } from './expedition.mjs';
+import { paintAtlas } from './atlas.mjs';
+import { mountSurvey } from './survey.mjs';
+import { mountGrove } from './grove-ui.mjs';
 
 export function start(data) {
   const $ = id => document.getElementById(id);
@@ -75,7 +79,7 @@ export function start(data) {
     scout=createScout();shared=staying=false;pages=[0];page=0;seen=new Set();
     back='yard';leg=0;goal=auto=false;last='';memo='';diary=[];crossed=[];
     tried=new Set();phase='pick';chosen=null;task=null;pending=false;
-    write('初抵原野。我和一台灰绿色的机器人，停在最后一盏檐灯下。');
+    diary.push({place:'檐下',text:'初抵原野。我和一台灰绿色的机器人，停在最后一盏檐灯下。'});
   }
 
   // One pending physical action. Reading, leaving the cover and hiding the tab
@@ -88,7 +92,7 @@ export function start(data) {
   }
   let lastAir=0;
   function tick(now) {
-    if(!document.hidden && !book.open && place!=='poster' && !still) {
+    if(!main.hidden && !document.hidden && !book.open && place!=='poster' && !still) {
       if(task){
         task.left-=Math.max(0,Math.min(80,now-task.last));
         task.last=now;
@@ -141,7 +145,7 @@ export function start(data) {
     $('art').setAttribute('aria-pressed',String(still));setText('art',still?(home?'显示标题':'显示标记'):'只看画面');
     show('cover',home);show('chapters',home);
     for(const id of ['voice','bar','leave','journal','sound'])show(id,!home);
-    setText('enter',back==='yard'&&!scout.state().tools.record?'进入观测站　→':'继续探索　→');
+    setText('enter',back==='yard'&&!scout.state().tools.record?'第一次同行':'继续同行');
     const current=home||place==='yard'?'original':staying?'bend':isField()?area().image:'beyond';
     for (const id of photos) show(id,id===current);
     syncMotion();
@@ -417,7 +421,8 @@ export function start(data) {
       solo?'它先看见了这场雨。':autonomous?'它先翻过了坡。':'你们一起到了。',autonomous?
         '镜头里，河分成了许多条。远处还有两枚同样的铜帽。':'第一枚铜帽在脚下。隔着水，还有两枚。');
     foot(crossed.map((d,i)=>(d.auto?'车':'我')+' · '+d.site).join('　→　'),
-      '这趟只到坡顶。水对面，留到下次。');
+      '两枚铜帽都可以标在下一趟的地图上。');
+    act('onward','带着经验展开地图',()=>survey.open(scout.state().records.slice(2),autonomous?'car':'me'),true);
     act('restart','重新同行',()=>{fresh();change('yard')});
     if(goal&&!scout.state().uncertain)act('again','保留经验再走一次',()=>{
       leg=0;crossed=[];phase='pick';tried=new Set();chosen=null;memo=last='';auto=true;
@@ -559,6 +564,7 @@ export function start(data) {
   $('next').onclick=()=>{if(page<pages.length-1){page++;fillBook()}};
   $('leave').onclick=()=>change('poster');
   document.addEventListener('keydown',e=>{
+    if(main.hidden)return;
     if(book.open) {
       if(e.key==='ArrowLeft')$('prev').click();
       if(e.key==='ArrowRight')$('next').click();
@@ -575,10 +581,20 @@ export function start(data) {
   });
 
   fresh();render();
+  const survey=mountSurvey({expedition,places,W,H,distance,xy,river,crossings,paintAtlas,
+    paintVehicle,createScout,trial,pauseHome:on=>{if(on)camera?.pause(true);else syncMotion()}});
+  $('explore').onclick=()=>survey.open();
+  if(data.pines){
+    const forest=mountGrove({images:data.pines,paintVehicle,ambience,pause:on=>{if(on)camera?.pause(true);else syncMotion()}});
+    $('intoGrove').hidden=false;
+    $('intoGrove').onclick=forest;
+    if(location.hash==='#grove')forest();
+  }
+  if(location.hash==='#map')survey.open();
   requestAnimationFrame(tick);
   if(!reduce.matches){
     createMeadowMotion({art:$('original'),canvas:$('weather'),maskUrl:data.mask,skyUrl:data.sky,
-      onState(){},signal:abort.signal}).then(instance=>{camera=instance;syncMotion()})
+      onState(){},signal:abort.signal}).then(instance=>{camera=instance;syncMotion();if(main.hidden)camera.pause(true)})
       .catch(()=>{camera=null;show('weather',false)});
   }
 }

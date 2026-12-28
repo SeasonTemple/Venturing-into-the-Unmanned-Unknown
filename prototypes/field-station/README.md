@@ -1,6 +1,12 @@
-# 原野观测站 · 第一次同行
+# 原野观测站 · 离线试玩
 
-[项目基线](../../docs/game/outline.md) · [同行规则](../../docs/game/gameplay.md) · [技术设计](../../docs/game/engineering.md) · [试玩方法](../../docs/game/playtest.md)
+[下一次交接](../../docs/game/handoff.md) · [项目基线](../../docs/game/outline.md) · [同行规则](../../docs/game/gameplay.md) · [技术设计](../../docs/game/engineering.md) · [试玩方法](../../docs/game/playtest.md)
+
+## 松林来信 · 本地评审
+
+打开已构建的 `.scratch/output/field-station-together.html`，选「松林来信」。点地面走动，点路口换景，选「让车探林」后可以自己走另一条路。J 打开手记，空格叫停车。
+
+本地构建还需 `.scratch/pines/` 下的 `mill.png`、`bell.png`、`kite.png`、`dome.png` 和 `evening.png`。这些试稿与离线包均未入库。没有完整试稿时，下方命令仅提供「逐迹原野」和「第一次同行」。
 
 ## 在新设备上继续
 
@@ -10,14 +16,21 @@
 node prototypes/field-station/build-together.mjs
 ```
 
-用浏览器打开命令输出的 `.scratch/output/field-station-together.html`。桌面可用鼠标或 1、2、3 选路，J 翻手记。也可以只把这个生成的 HTML 传到另一台设备离线试玩。原书链接需要联网。修改源码或拉取更新后重新运行命令并刷新页面。
+用浏览器打开命令输出的 `.scratch/output/field-station-together.html`，选「逐迹原野」。也可以把这一个 HTML 带到另一台设备离线试玩。原书链接需要联网。修改源码或拉取更新后重新运行命令并刷新页面。
+
+- **让车自己找**　选自由巡察或一个主题，决定是否允许过河。途中可查看车的打算、返航或叫停。点「常速」切换三倍速。
+- **调查簿**　两岸各有一份同主题的记录。可以去另一岸分头找，也能提前到设备旁定向搜索。每天用一块电池改变河谷，收队后保留往日记录。雨后、晴秋、薄雾依次轮换。[每日调查](traces.mjs)负责线索、可见范围和自主选点。
+
+- **分头探索**　点地名后选「我去这里」或「派车前往」。点空地或用方向键可以离路走。按「派车探点」后点一处草地，车也能到没有地名的地方。车行进时可以继续走动、调查、传信，也可以按 Esc 叫停。J 查看手记。回檐下会暂停这趟探索。
+- **第一次同行**　保留第一段带路练习。鼠标或 1、2、3 选路，J 翻手记。从坡顶可以把照片和完整试路记录带到新地图。若地图已有试路记录或正在派车，保留地图进度。
+- **存档**　地图在当前浏览器允许本地存储时自动保存。刷新后车等待重新分派，停在水里则退回干岸。手记里连续两次确认可清除这局。移动文件、换浏览器或设备可能读不到原进度。带路练习只保留到本页关闭。
 
 ## 从哪里改
 
 - [together.mjs](together.mjs) 管理地点、交接、手记与按键。[页面模板](together.html)和[样式](together.css)负责展示。模板需要先构建。
 - [scout.mjs](scout.mjs) 处理试路、旧案和改判。[companion.mjs](companion.mjs) 使用[首页原画](../../site/public/meadow/hero-v04.webp)中站房右侧的机器人，单独叠加随车装备。
-- 当前保留的五张试玩基线为[水弯](water-bend.webp)、[浅沟](ford.webp)、[坡顶](hill.webp)、[坡后](beyond.webp)和[手记](folio.webp)。它们是原尺寸无损 WebP，随分支检出，尚待最终美术评审。构建不读取本机原始 PNG、截图、试验目录或未提交的脚本。
-- [构建脚本](build-together.mjs) 从仓库读取模块、图片、章名与站点链接。单页输出由构建生成。游戏进度只在当前页面内保留，切换设备不会同步一局的进度。
+- 当前保留的五张试玩基线为[水弯](water-bend.webp)、[浅沟](ford.webp)、[坡顶](hill.webp)、[坡后](beyond.webp)和[手记](folio.webp)。它们是原尺寸无损 WebP，随分支检出，尚待最终美术评审。两个基线试玩均不依赖本地试稿。
+- [地图规则](expedition.mjs)管理寻路、并行试路、发现与光强。[地图绘制](atlas.mjs)、[操作界面](survey.mjs)和[布局](atlas.css)由[构建脚本](build-together.mjs)一起写入离线页。旧 3D 的 survey.css 独立保留。
 
 ## 雨后的第一份回传 · 3D 对照
 

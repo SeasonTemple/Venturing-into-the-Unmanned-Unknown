@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#76cfc0">
-<title>迈向无人区 · 初抵原野</title>
+<title>迈向无人区 · 松林来信</title>
 <style>/* STYLE */</style>
 </head>
 <body>
@@ -36,7 +36,9 @@
     <h1>迈向<br>无人区<span>。</span></h1>
     <p class="theme">在局部建立秩序，<br>向尚未测绘的地方继续。</p>
     <div class="entry">
-      <button id="enter">进入观测站　→</button>
+      <button id="intoGrove" hidden>松林来信　→</button>
+      <button id="explore">逐迹原野</button>
+      <button id="enter">第一次同行</button>
       <a id="read" target="_blank" rel="noopener" href="__BASE__/ch0/">直接阅读　↗</a>
     </div>
   </section>
@@ -63,6 +65,75 @@
   </dialog>
   <div id="live" role="status" class="sr"></div>
 </main>
+<section id="survey" hidden aria-label="原野探索">
+  <header class="atlasHead">
+    <div><b>逐迹原野</b><small id="season"></small></div>
+    <nav>
+      <button id="collections">调查簿</button>
+      <button id="pace">常速</button>
+      <button id="atlasLog">野外手记</button>
+      <button id="atlasExit">回到檐下</button>
+    </nav>
+  </header>
+  <div class="atlasBody">
+    <section class="region">
+      <div class="chart">
+        <canvas id="land"></canvas>
+        <svg id="tracks" viewBox="0 0 720 468" aria-hidden="true"></svg>
+        <div id="echoes"></div>
+        <div id="stops"></div>
+        <i id="walker" aria-label="我的位置"></i>
+        <canvas id="machine" width="148" height="174" aria-label="车的位置"></canvas>
+      </div>
+      <div class="legend"><span>我</span><span>车</span><span>未到访</span><span id="surveyCount"></span><button id="wander">派车探点</button><button id="tags">隐藏地名</button></div>
+      <div class="transmitter">
+        <div><small id="frequency"></small><p id="broadcast" aria-live="polite"></p><small id="intent"></small></div>
+        <div id="remote"></div>
+      </div>
+    </section>
+    <aside>
+      <div id="mission"><button id="selfDrive">让车自己找</button><button id="findings"></button></div>
+      <button id="scene" aria-label="放大现场"><img id="sceneArt" alt=""><span></span></button>
+      <div class="entryPad">
+        <small id="bearing"></small>
+        <h2 id="siteName"></h2>
+        <p id="placeInfo"></p>
+        <div id="orders"></div>
+        <div id="localWork"></div>
+        <p id="fieldNote" aria-live="polite"></p>
+      </div>
+    </aside>
+  </div>
+  <footer><span id="clue"></span><button id="album" hidden>打开坡后照片 ↗</button></footer>
+  <dialog id="sheets"><button id="fold">收起 ×</button><div id="paper"></div></dialog>
+</section>
+<section id="grove" aria-label="松林来信" hidden>
+  <div id="panorama">
+    <img id="plate" alt="">
+    <canvas id="wood" width="1920" height="1080" aria-label="点击原野行走，也可以使用方向键或 WASD"></canvas>
+    <div id="crossroads"></div>
+  </div>
+  <header><div id="district"><small>松 林 来 信　 /　 雨 后</small><strong id="zone">原野观测站</strong></div>
+    <nav><button id="groveAir" aria-pressed="false">环境声关</button><button id="diary">手记</button><button id="out">回檐下</button></nav>
+  </header>
+  <button id="print" hidden><canvas width="480" height="270"></canvas><small>车 载 影 像　 /　 查看</small><b></b></button>
+  <div id="radioLine" role="status"></div>
+  <div id="lastEntry"></div>
+  <div id="groveFoot">
+    <div class="walkie">
+      <div><i></i><span id="statusText"></span></div>
+      <button id="sendOut">让车探林</button><button id="partner">跟我走</button><button id="halt">停车</button>
+    </div>
+    <button id="guide">隐去路标</button>
+  </div>
+  <dialog id="fieldPages"><button id="foldPages" aria-label="收起手记">×</button><article></article></dialog>
+  <div id="scope" hidden>
+    <canvas id="skyGlass" aria-label="听星台的夜空"></canvas>
+    <button id="backSky">回到林间</button>
+    <div id="lensText"></div>
+    <div id="dial"></div>
+  </div>
+</section>
 <noscript>请启用 JavaScript 后进入观测站。</noscript>
 <script type="module">
 /* GAME */

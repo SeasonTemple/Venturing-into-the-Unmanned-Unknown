@@ -1,0 +1,136 @@
+#cover #intoGrove{background:#203f37;color:#fff6d6;font-weight:600;box-shadow:0 5px 14px #295b4626}
+#cover #explore{background:#ffffff19;color:#23372e;border-color:#23372e66}
+#cover #intoGrove:hover{background:#3a5842}
+#grove{position:fixed;inset:0;isolation:isolate;overflow:hidden;user-select:none;background:#18332c;color:#fffbe3;--gap:clamp(16px,2.6vw,44px);font:14px/1.55 'Microsoft YaHei',sans-serif}
+#wood,#skyGlass{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;touch-action:none;cursor:crosshair}
+#grove:before{content:'';position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(#07272777,transparent 20%,transparent 76%,#1229228f)}
+#grove header,#groveFoot{position:absolute;left:var(--gap);right:var(--gap);display:flex;justify-content:space-between;align-items:flex-start;z-index:2;pointer-events:none}
+#grove header{top:var(--gap);text-shadow:0 2px 5px #112520}
+#grove button{pointer-events:auto;min-height:37px;padding:6px 14px;letter-spacing:.06em;border-radius:4px;transition:background .15s}
+#grove button:hover{background-color:#ffffff29;text-decoration:none}
+#grove small{font:600 11px/1.6 ui-monospace,'Microsoft YaHei',monospace;letter-spacing:.12em}
+#district strong{display:block;font:600 clamp(20px,2vw,29px)/1.55 var(--serif);letter-spacing:.15em}
+#grove nav,.walkie,#guide,#radioLine:not(:empty),#backSky{border:1px solid #fff7c636;box-shadow:0 4px 14px #142b2421;background:#132e29e8;border-radius:6px;backdrop-filter:blur(8px)}
+#grove nav{display:flex;padding:3px;gap:0}
+#groveFoot{bottom:var(--gap);align-items:flex-end;gap:14px}
+.walkie{padding:11px;pointer-events:auto}
+.walkie>div{font-size:12px;color:#b0ebd8;letter-spacing:.08em;margin:0 4px 8px}
+.walkie i{display:inline-block;background:#81eccb;width:6px;height:6px;border-radius:50%;box-shadow:0 0 7px #67edc2;margin-right:8px;vertical-align:2px}
+#grove :is(#sendOut,#receive,#dial .gold){background:#ffe097;color:#28372f;font-weight:600}
+#grove :is(#sendOut,#receive,#dial .gold):hover{background:#fff1c2}
+#grove #guide{padding:11px 18px;max-width:38vw;text-wrap:pretty;text-align:left}
+#grove #guide:hover,#grove #backSky:hover{background:#183e39}
+#radioLine{position:absolute;left:50%;transform:translateX(-50%);z-index:2}
+#radioLine{top:10%;pointer-events:none;font-size:14px;text-align:center;max-width:45%;width:max-content;text-wrap:balance}
+#radioLine:not(:empty){padding:10px 20px}
+#radioLine span{color:#cde1ce;display:block;font-size:12px;margin-top:3px}
+#grove #print{position:absolute;z-index:2;right:var(--gap);top:22%;background:#fff7d9;color:#25382c;padding:9px;width:clamp(160px,16vw,235px);text-align:left;box-shadow:0 5px 25px #172d2861;transform:rotate(2deg);border-radius:2px}
+#print canvas,#fieldPages canvas{display:block;width:100%;image-rendering:pixelated;margin-bottom:8px}
+#print b{display:block;font:600 16px/1.5 var(--serif)}
+#fieldPages{position:relative;color:#304635;background:linear-gradient(90deg,#b39b6933 0 1%,#fff7dc 1.4% 3.2%,#ac955844 3.6%,transparent 7%),#f9f4dc;padding:0;border:0;box-shadow:0 14px 70px #101d19a8,0 3px #cbb892,0 6px #f8f1d3;border-radius:4px;width:min(510px,94vw);max-height:86svh;user-select:text;overscroll-behavior:contain}
+#fieldPages::backdrop{background:#09231e99;backdrop-filter:blur(4px)}
+#fieldPages article{padding:34px 7% 36px 9%}
+#fieldPages h2{font:600 28px/1.4 var(--serif);letter-spacing:.12em;margin:5px 0 14px}
+#fieldPages p{margin:10px 0 16px;line-height:1.85}
+#fieldPages small{color:#815431}
+#grove #fieldPages button{color:#fffae6;background:#2c5346;margin:3px 5px 3px 0}
+#grove #fieldPages button:hover{background:#426956}
+#grove #fieldPages #foldPages{position:sticky;top:6px;float:right;color:#234334;background:#fffae7;font-size:24px;padding:0 12px;z-index:1}
+#fieldPages hr{border:0;border-top:1px solid #7c6d493a;margin:20px 0}
+#scope{position:absolute;inset:0;z-index:3;background:#132739}
+#backSky{position:absolute;top:var(--gap);right:var(--gap)}
+#dial,#lensText{position:absolute;left:50%;transform:translateX(-50%);width:min(94%,580px);text-align:center;line-height:1.8;text-shadow:0 2px 7px #071a27}
+#lensText{top:12%;pointer-events:none}
+#lensText strong{display:block;letter-spacing:.22em;font:600 clamp(22px,3vw,36px)/1.8 var(--serif)}
+#dial{bottom:9%}
+#grove #dial button{background:#143334de;border:1px solid #ffffff60;padding:9px 16px;margin:4px}
+#grove #dial button:hover{background:#33584a}
+#dial output{display:block;letter-spacing:.12em;color:#ffe8af;margin-bottom:8px}
+@media(max-width:680px),(max-height:500px){
+ #grove{font-size:12px;--gap:12px}
+ #grove button{padding:5px 9px;letter-spacing:0}
+ #grove small{font-size:10px;letter-spacing:.02em}
+ #grove #print{width:136px;top:18%;padding:6px}
+ #print b{font-size:13px}
+ #grove #guide{padding:6px 10px}
+ #grove #radioLine{top:14%;font-size:12px;max-width:56%;padding:6px 10px}
+ .walkie{padding:6px}.walkie>div{margin:0 2px 4px;font-size:11px}
+ #grove #dial button{padding:6px 9px}
+}
+@media(max-width:600px){
+ #groveFoot{flex-direction:column-reverse;gap:7px;align-items:center}
+ #grove #guide{max-width:100%;text-align:center}
+ #grove #radioLine{top:12%;left:var(--gap);max-width:calc(100% - 154px);transform:none;text-align:left}
+ #grove #print{top:12%}
+ #grove #lensText{top:14%}
+}
+@media(max-height:500px){
+ #grove #print{top:22%;width:126px}
+ #grove #radioLine{top:5%;max-width:43%}
+ #grove #dial{bottom:2%}#grove #lensText{top:2%;width:58%}
+}
+
+#grove{background:#192c2c}
+#panorama,#skyGlass{position:absolute;inset:0;margin:auto;width:min(100vw,177.778svh);height:auto;aspect-ratio:16/9;overflow:hidden}
+#wood,#skyGlass{image-rendering:auto}
+#plate{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;user-select:none}
+#grove #crossroads button{position:absolute;transform:translate(-50%,-50%);padding:0 6px;white-space:nowrap;min-height:42px;color:#fffbe4;font-size:13px;font-weight:500}
+#grove #crossroads button span{display:block;padding:4px 10px;background:#102c28c2;border-radius:16px;border:1px solid #fff5d063;box-shadow:0 2px 6px #16332729}
+#grove #crossroads button:before{content:"";display:block;border-radius:50%;width:6px;height:6px;margin:auto auto 3px;background:#fff8c2;box-shadow:0 0 0 3px #fffcd34d,0 0 8px #fbeab2}
+#grove #crossroads button.object span{background:#73411dd9;color:#fff3c6}
+#grove #crossroads button:hover{background:transparent}
+#grove #crossroads button:hover span,#grove #crossroads button.walking span{background:#ffe29d;color:#23372e}
+#grove.quiet #crossroads{display:none}
+#grove #print{top:17%;transform:rotate(1deg)}
+#grove #radioLine:empty{display:none}
+#grove .walkie{padding:7px 10px}
+#grove :is(#guide,.walkie,nav,#radioLine){backdrop-filter:none}
+#grove #dial #receive{background:#ffe29d;color:#213832}
+#grove #lensText{top:8%}
+#grove #lensText strong{font:600 clamp(22px,3vw,36px)/1.8 var(--serif)}
+@media(max-aspect-ratio:6/5){
+ #grove{background:linear-gradient(#73d9d1,#c0f6ef 48%,#223835 49%,#112724)}
+ #grove header{color:#183b35;text-shadow:none}
+ #grove nav{color:#fffade}
+ #grove #print{top:13%;width:min(35%,175px)}
+ #grove #radioLine{top:14%;font-size:13px;max-width:54%;left:var(--gap);transform:none;text-align:left}
+ #grove #crossroads button span{font-size:11px;padding:3px 6px}
+ #grove #crossroads button{min-height:30px}
+ #groveFoot{bottom:6%;align-items:center}
+ #grove #lensText{top:14%}
+ #grove #dial{bottom:8%}
+}
+@media(max-height:510px) and (min-aspect-ratio:6/5){
+ #grove #print{width:114px;top:18%}
+ #grove #radioLine{top:5%;max-width:38%}
+ #grove #crossroads button span{font-size:11px;padding:2px 7px}
+ #groveFoot{bottom:8px}
+ #grove .walkie{display:flex;align-items:center;padding:3px}
+ #grove .walkie>div{margin:0 6px}
+ #grove #lensText{top:4%}
+}
+
+#lastEntry{display:none}
+#grove.quiet header,#grove.quiet .walkie,#grove.quiet #radioLine,#grove.quiet #print,#grove.quiet #lastEntry{visibility:hidden}
+#grove.quiet #guide{opacity:.56}
+#grove #crossroads .object span{position:relative;top:17px}
+#grove #crossroads .object:before{background:#ffd483;box-shadow:0 0 8px 4px #ffdd8299}
+@media(max-aspect-ratio:4/5){
+ #grove{background:linear-gradient(#8cdcd2 0%,#c3eeea 50%,#223731 50%,#1a312e)}
+ #grove header{top:4%;left:5%;right:5%}
+ #grove #panorama{top:40%;bottom:auto;transform:translateY(-50%)}
+ #grove #print{top:13%;width:31%}
+ #grove #radioLine{top:14%;left:5%}
+ #grove #lastEntry{display:block;position:absolute;top:calc(40% + 28.125vw + 3svh);left:7%;width:86%;border-top:1px solid #e4bb747d;padding-top:1.4svh;color:#e1e2c8;font:14px/1.8 var(--serif)}
+ #groveFoot{bottom:4%;align-items:center;flex-direction:column-reverse}
+ #grove .walkie{width:90%;text-align:center;padding:12px 5px}
+ #grove .walkie button{width:30%;font-size:13px}
+ #grove #guide{background:transparent;box-shadow:none;border:0;color:#f8dfb6}
+ #grove #crossroads button span{font-size:10px;padding:2px 5px}
+ #grove #crossroads button.object span{top:8px}
+}
+@media(max-aspect-ratio:4/5) and (max-height:720px){
+ #grove #lastEntry{font-size:12px;line-height:1.45;padding-top:6px}
+ #grove .walkie{padding:5px}
+ #groveFoot{bottom:1%;gap:0}
+}
