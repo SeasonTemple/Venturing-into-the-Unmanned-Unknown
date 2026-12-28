@@ -6,6 +6,26 @@
 
 本次交接覆盖旧版玩法验证（`87867d5`）、五幅试稿、三份参考和跨设备恢复工具。以下三次自测都属于旧版。已能恢复旧版不代表新版本取得了制作进展。
 
+## 新会话从这里开始
+
+收到「读取交接说明并继续」后，按以下顺序直接推进「从檐下到水弯」的正式品质垂直切片。无需用户重述背景或重新确认已经确定的美术方向。
+
+1. 检查 [SeasonTemple/Venturing-into-the-Unmanned-Unknown](https://github.com/SeasonTemple/Venturing-into-the-Unmanned-Unknown) 的 `feat/field-station-preview` 远端最新进度。尚未检出时用下方命令克隆。已有仓库先检查工作区并抓取远端更新，保留本地改动，在可快进时同步分支。重新读取分支最新的本文，按实际进度续做，不回退到旧版提交。
+2. 先读[仓库约束](../../AGENTS.md)、[项目技能](unmapped-field-station/SKILL.md)和[当前计划](outline.md)。再读[玩法](gameplay.md)、[美术](art.md)、[工程](engineering.md)、[试玩记录](playtest.md)，制作时遵循[美术技能](field-station-art/SKILL.md)与[工程技能](field-station-engineering/SKILL.md)。
+3. 按下节恢复并逐张打开八份图片。对照首页原稿，简短说明目前进度、首段目标和技术选择，随后直接动手实现。可以重新选择技术方案。每做完一个可操作的小段就回看原画，及时校正机位、人物和车的比例。
+4. 在独立游戏入口制作，保留旧版对照和不依赖游戏进度的阅读入口。未经用户明确同意，不接入正式首页、不合并到 `main`、不公开发布。
+
+首次克隆时执行以下命令。已有仓库同样要核对本地身份与钩子设置，提交与推送前执行仓库要求的全部检查。
+
+```sh
+git clone --branch feat/field-station-preview https://github.com/SeasonTemple/Venturing-into-the-Unmanned-Unknown.git
+cd Venturing-into-the-Unmanned-Unknown
+git config --local user.name SeasonTemple
+git config --local user.email 46681958+SeasonTemple@users.noreply.github.com
+git config --local user.useConfigOnly true
+git config --local core.hooksPath .githooks
+```
+
 ## 换电脑先恢复资料
 
 检出 `feat/field-station-preview`，在仓库根目录使用 Node.js 24 和 GitHub CLI。用有本仓库推送权限的 GitHub 账号登录。已有登录可跳过第一行。
@@ -27,9 +47,9 @@ node prototypes/field-station/build-together.mjs --restore
 
 本次在不含本机图片的干净检出中取回八份文件，逐份校验通过。生成的旧版 HTML 与原机逐字节一致，其中包含五幅试稿，不含三份外部参考。第二次运行没有重复下载。另用修改过的副本验证了冲突时会停止并保留修改。
 
-## 接手时先看什么
+## 从旧版带走什么
 
-先读[仓库约束](../../AGENTS.md)、[项目技能](unmapped-field-station/SKILL.md)、[美术基准](art.md)和[运行说明](engineering.md)。把[首页原画](../../site/public/meadow/hero-v04.webp)和[水弯试稿](../../prototypes/field-station/water-bend.webp)并排看。首页原画决定机位、光色、尺度和身份。水弯只是目的地参考，仍待评审。
+把[首页原画](../../site/public/meadow/hero-v04.webp)和[水弯试稿](../../prototypes/field-station/water-bend.webp)并排看。首页原画决定机位、光色、尺度和身份。水弯只是目的地参考，仍待评审。玩家应能自己决定去哪儿。车可以跟随、独立探路、主动回传，也能在后续探索中根据人的示范、指导书和实际经验逐步改进。
 
 | 可回放内容 | 值得保留 | 不能据此认定 |
 | --- | --- | --- |
@@ -46,7 +66,13 @@ node prototypes/field-station/build-together.mjs --restore
 3. **车能独自发现。** 让人留在旧桩，车根据自己能感知的线索选择一处值得靠近的地方。抵近前只能报告猜测。人能看清车去了哪里，能叫停、召回、忽略发现或改道会合。换一条路线再走，检查车是否仍按固定顺序报点。
 4. **实际试玩。** 分别走直达、偏离小路、途中分开再会合三种路线。记录哪个景物吸引人改变方向、车提供了什么新信息、哪里需要找按钮。再用桌面、短横屏和窄竖屏核对同一处取景。把开发者判断与首次玩家反馈分开写。
 
-**人物制作有前置条件。** 用户已确认当前静态基准四肢和整体人体观感正常完整。完整静态角色仍待评审。通过前不生成动作帧或视频，不接入首页，不恢复已撤回的 `load-sequence-v01`。角色未就绪时可先核对原画空间与地面关系，不能宣布行走体验完成。
+**人物制作有前置条件。** 用户已确认当前静态基准四肢和整体人体观感正常完整。完整静态角色仍待评审。通过前不生成动作帧或视频，不接入首页，不恢复已撤回的 `load-sequence-v01`。先完成静态角色工作并交给用户看，同时推进可行走地面、景深遮挡、草浪与水面动态、车的感知和跟随。角色未就绪时不能宣布行走体验完成。
+
+## 新版交付与复盘
+
+完成后给出新版独立入口，亲自在浏览器里操控新版跑完上述三条路线。观察隐去导航和任务提示后，玩家能否凭景物找到方向。用一次具体经历说明车发现了什么、自己为何改道或没有改道。回答走进原画的感觉是否成立、探索是否主动、车是否像有自主性的伙伴、哪次意外发现值得追寻、是否好玩且愿意再玩，以及离正式品质还差什么。
+
+运行下方两条测试和验证命令并报告结果。自动检查和旧版记录不能代替新版实玩。更新本文开头的进度、复现入口和未完成事项，方便下一次直接接续。
 
 ## 如何离线复查旧版
 
