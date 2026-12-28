@@ -36,7 +36,7 @@ function predict(rule, sample) {
   return known ? true : null;
 }
 
-function describe(rule) {
+export function describe(rule) {
   return checks.filter(check => rule & check.bit).map(check => check.name).join('，且');
 }
 

@@ -13,4 +13,4 @@ description: 实现或复测《迈向无人区》四轮车试路、分阶段感�
 - **接管失效。** 在到达、轻试和承重后分别叫停。合上手记、切标签、回到首屏再进，查重复回调、焦点、旧任务与重开。交出相机不等于扩大区域授权。
 - **复现 R1。** 查[对照表](../gameplay.md)和[旧试玩说明](../../../prototypes/field-station/README.md)。同一把尺的照片不能互作旁证，撤回不能抹去原件。不要用交班程序的结果证明新车学会了选路。
 
-根目录运行 `node --test scripts/scout.test.mjs scripts/field-station.test.mjs` 与 `node scripts/validate.mjs`。界面改动另走实际浏览器输入。报告测试边界。只逐项审查维护源码，素材、输出和工具日志留在忽略目录。
+根目录运行 `node --test scripts/scout.test.mjs scripts/field-station.test.mjs` 与 `node scripts/validate.mjs`。界面改动先从干净检出运行 `node prototypes/field-station/build-together.mjs`，再走实际浏览器输入。报告测试边界。维护源码和明确保留的五张基线图按路径登记。其他实验素材、构建输出和工具日志留在忽略目录。

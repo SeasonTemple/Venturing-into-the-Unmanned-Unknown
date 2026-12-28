@@ -43,6 +43,7 @@ hero-candidates/
 !/prototypes/field-station/README.md
 !/prototypes/field-station/admission.mjs
 !/prototypes/field-station/approach.css
+!/prototypes/field-station/build-together.mjs
 !/prototypes/field-station/companion.mjs
 !/prototypes/field-station/desk.js
 !/prototypes/field-station/field.css
@@ -59,6 +60,9 @@ hero-candidates/
 !/prototypes/field-station/scout.mjs
 !/prototypes/field-station/serve.mjs
 !/prototypes/field-station/shore.mjs
+!/prototypes/field-station/together.css
+!/prototypes/field-station/together.html
+!/prototypes/field-station/together.mjs
 !/prototypes/field-station/sound.mjs
 !/prototypes/field-station/surfaces.mjs
 !/prototypes/field-station/survey.css
@@ -113,3 +117,10 @@ hero-candidates/
 !/site/src/assets/fonts/instrument-serif-latin-400.woff2
 !/site/src/assets/fonts/inter-latin-wght.woff2
 !/site/src/assets/fonts/jetbrains-mono-latin-wght.woff2
+
+# 第一次同行的五张运行基线图，保留原尺寸及像素
+!/prototypes/field-station/water-bend.webp
+!/prototypes/field-station/ford.webp
+!/prototypes/field-station/hill.webp
+!/prototypes/field-station/beyond.webp
+!/prototypes/field-station/folio.webp

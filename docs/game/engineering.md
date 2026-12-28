@@ -6,8 +6,9 @@
 
 [正式首页](../../site/src/components/MeadowHero.astro)继续承载阅读入口。[三维巡测](../../prototypes/field-station/README.md)和二维降级地图仍跑原规则。[R1 判据](../../prototypes/field-station/admission.mjs)与[交班回放](../../prototypes/field-station/handoff.mjs)单独保留，用来复测同源证据、授权、延迟回执和撤回。
 
-当前维护 [试路逻辑](../../prototypes/field-station/scout.mjs) 与 [机器人绘制](../../prototypes/field-station/companion.mjs)。在仓库根运行以下命令，无需候选素材。完整画面试玩是本地实验，位于 .scratch/output/field-station-together.html，干净检出不含该文件和各场景候选图。
+[跨设备启动说明](../../prototypes/field-station/README.md)列出了完整入口。运行时使用[试路逻辑](../../prototypes/field-station/scout.mjs)、[机器人绘制](../../prototypes/field-station/companion.mjs)和[交互](../../prototypes/field-station/together.mjs)。五张当前基线随分支保存。用 Node.js 24 在仓库根运行构建，打开生成的 `.scratch/output/field-station-together.html`。
 
+    node prototypes/field-station/build-together.mjs
     node --test scripts/scout.test.mjs scripts/field-station.test.mjs
     node scripts/validate.mjs
 

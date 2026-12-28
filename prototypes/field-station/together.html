@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#76cfc0">
+<title>迈向无人区 · 初抵原野</title>
+<style>/* STYLE */</style>
+</head>
+<body>
+<main id="field" class="landscape" data-place="poster">
+  <div id="frame">
+    <img id="original" src="__HOME__" alt="檐下灯亮着，人站在灯下，右边停着灰绿色的轮式机器人，近处路边另有一座低平台，水弯旁有一根旧桩。" draggable="false">
+    <canvas id="weather" aria-hidden="true"></canvas>
+    <img id="bend" hidden src="__BEND__" alt="临水旧桩后，浅色土路绕向坡肩，远处水弯有一点反光。" draggable="false">
+    <img id="ford" hidden src="__FORD__" alt="溪沟横穿维护路。左边两道旧车辙，中间长着苔藓的石板，右边一片泛光的浅滩。" draggable="false">
+    <img id="hill" hidden src="__HILL__" alt="坡顶有一枚发亮的铜帽。左侧浅砾路，中间深辙，右侧有出露的岩石。" draggable="false">
+    <img id="beyond" hidden src="__BEYOND__" alt="铜帽桩背后是大片未测绘的水网。远方有两处小桩，一场雨落在更远处。" draggable="false">
+    <svg viewBox="0 0 1600 900" id="trail" aria-hidden="true"><path id="path"/></svg>
+    <button type="button" id="rover" hidden aria-label="查看檐下的机器人与随车装备" title="看机器人"><canvas id="cart" width="148" height="174" aria-hidden="true"></canvas></button>
+    <div id="pins"></div>
+  </div>
+  <header id="head">
+    <span class="brand">无人区 <small>FIELD NOTES</small></span>
+    <nav>
+      <button id="motion" hidden>暂停动态</button>
+      <button id="sound" aria-pressed="false" hidden>环境声关</button>
+      <button id="art" aria-pressed="false">只看画面</button>
+      <button id="journal" hidden>随身手记</button>
+      <a id="chapters" href="__BASE__/#chapters" rel="noopener" target="_blank">全书章节 ↗</a>
+      <button id="leave" hidden>回到首屏</button>
+    </nav>
+  </header>
+  <section id="cover">
+    <p class="eyebrow">AI 原生软件工程指南</p>
+    <h1>迈向<br>无人区<span>。</span></h1>
+    <p class="theme">在局部建立秩序，<br>向尚未测绘的地方继续。</p>
+    <div class="entry">
+      <button id="enter">进入观测站　→</button>
+      <a id="read" target="_blank" rel="noopener" href="__BASE__/ch0/">直接阅读　↗</a>
+    </div>
+  </section>
+  <section id="voice" hidden>
+    <div id="eyeline"></div>
+    <h2 id="heading" tabindex="-1"></h2>
+    <p id="story"></p>
+    <div id="cue"></div>
+  </section>
+  <div id="bar" hidden>
+    <div id="feedback" aria-live="polite" aria-atomic="true"></div>
+    <div id="actions"></div>
+  </div>
+  <dialog id="book" aria-label="原野观测站随身手记">
+    <div id="case">
+      <img src="__FOLIO__" alt="" draggable="false">
+      <div id="spread">
+        <article id="left"></article>
+        <article id="right"></article>
+      </div>
+      <button id="shut" aria-label="合上手记">合上 ×</button>
+      <div id="pager"><button id="prev" aria-label="上一页">←</button><span id="page"></span><button id="next" aria-label="下一页">→</button></div>
+    </div>
+  </dialog>
+  <div id="live" role="status" class="sr"></div>
+</main>
+<noscript>请启用 JavaScript 后进入观测站。</noscript>
+<script type="module">
+/* GAME */
+</script>
+</body></html>

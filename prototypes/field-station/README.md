@@ -1,12 +1,29 @@
-# 雨后的第一份回传 · 3D 对照试玩
+# 原野观测站 · 第一次同行
 
-[项目基线](../../docs/game/outline.md) · [第一次同行](../../docs/game/gameplay.md) · [试玩方法](../../docs/game/playtest.md)
+[项目基线](../../docs/game/outline.md) · [同行规则](../../docs/game/gameplay.md) · [技术设计](../../docs/game/engineering.md) · [试玩方法](../../docs/game/playtest.md)
 
-当前方向是从[首页原画](../../site/public/meadow/hero-v04.webp)出发的 2D 同行探索。[scout.mjs](scout.mjs) 负责试路、旧案与改判。图像试玩留在本地实验区，参见[技术设计](../../docs/game/engineering.md)。
+## 在新设备上继续
+
+检出 `feat/field-station-preview` 后，在仓库根目录用 Node.js 24 运行一条命令。无需安装站点依赖、下载素材或启动服务器。
+
+```sh
+node prototypes/field-station/build-together.mjs
+```
+
+用浏览器打开命令输出的 `.scratch/output/field-station-together.html`。桌面可用鼠标或 1、2、3 选路，J 翻手记。也可以只把这个生成的 HTML 传到另一台设备离线试玩。原书链接需要联网。修改源码或拉取更新后重新运行命令并刷新页面。
+
+## 从哪里改
+
+- [together.mjs](together.mjs) 管理地点、交接、手记与按键。[页面模板](together.html)和[样式](together.css)负责展示。模板需要先构建。
+- [scout.mjs](scout.mjs) 处理试路、旧案和改判。[companion.mjs](companion.mjs) 使用[首页原画](../../site/public/meadow/hero-v04.webp)中站房右侧的机器人，单独叠加随车装备。
+- 当前保留的五张试玩基线为[水弯](water-bend.webp)、[浅沟](ford.webp)、[坡顶](hill.webp)、[坡后](beyond.webp)和[手记](folio.webp)。它们是原尺寸无损 WebP，随分支检出，尚待最终美术评审。构建不读取本机原始 PNG、截图、试验目录或未提交的脚本。
+- [构建脚本](build-together.mjs) 从仓库读取模块、图片、章名与站点链接。单页输出由构建生成。游戏进度只在当前页面内保留，切换设备不会同步一局的进度。
+
+## 雨后的第一份回传 · 3D 对照
 
 **以下是旧 3D 对照。** 它和二维降级地图只用于复现空间、操作和旧工位的行为。服务不修改首页，也不加载同行规则、[独立判据](admission.mjs)或[交班回放](handoff.mjs)。在根目录用 `node --test scripts/scout.test.mjs scripts/field-station.test.mjs` 复核各组规则，无需启动浏览器或安装站点依赖。
 
-## 启动
+### 启动
 
 在仓库根目录，使用符合 [site/package.json](../../site/package.json) 的 Node，已按锁文件安装依赖时可跳过第一行。
 
@@ -17,7 +34,7 @@ node prototypes/field-station/serve.mjs
 
 打开 <http://127.0.0.1:4617/>。WASD 或方向键移动，拖动画面环顾，Q、E 转身。触屏用左侧摇杆。可直达观测站，环境声默认关闭。服务从站点目录读取 Three.js、封面与天空贴图。WebGL 2 初始化失败时可以进入二维地图。缺少 Three.js 时应先装依赖。
 
-## 复现四种首次到访
+### 复现四种首次到访
 
 首次均为 14:20。用回执里的「换一种现场再试」按表中顺序切换。「同一现场」会重置，改用另一种方式出发。**从工位再次出站则进入下一时刻**，旧读数不能混用。
 

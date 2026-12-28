@@ -43,12 +43,33 @@
     "site/src/assets/fonts/jetbrains-mono-latin-wght.woff2": {
       "purpose": "Existing production runtime asset; retained to preserve site behavior, not a new visual approval",
       "kind": "production-runtime"
+    },
+    "prototypes/field-station/water-bend.webp": {
+      "purpose": "First crossing, stake and standing water in the standalone field station game. Retained playable baseline, not final art approval.",
+      "kind": "retained-baseline"
+    },
+    "prototypes/field-station/ford.webp": {
+      "purpose": "Ruts, mossy crossing and gravel ford in the standalone field station game. Retained playable baseline, not final art approval.",
+      "kind": "retained-baseline"
+    },
+    "prototypes/field-station/hill.webp": {
+      "purpose": "Final slope and survey marker in the standalone field station game. Retained playable baseline, not final art approval.",
+      "kind": "retained-baseline"
+    },
+    "prototypes/field-station/beyond.webp": {
+      "purpose": "Rover return photograph beyond the ridge in the standalone field station game. Retained playable baseline, not final art approval.",
+      "kind": "retained-baseline"
+    },
+    "prototypes/field-station/folio.webp": {
+      "purpose": "Open field notebook background in the standalone field station game. Retained playable baseline, not final art approval.",
+      "kind": "retained-baseline"
     }
   },
   "prototypeSources": [
     "prototypes/field-station/README.md",
     "prototypes/field-station/admission.mjs",
     "prototypes/field-station/approach.css",
+    "prototypes/field-station/build-together.mjs",
     "prototypes/field-station/companion.mjs",
     "prototypes/field-station/desk.js",
     "prototypes/field-station/field.css",
@@ -67,7 +88,10 @@
     "prototypes/field-station/shore.mjs",
     "prototypes/field-station/sound.mjs",
     "prototypes/field-station/surfaces.mjs",
-    "prototypes/field-station/survey.css"
+    "prototypes/field-station/survey.css",
+    "prototypes/field-station/together.css",
+    "prototypes/field-station/together.html",
+    "prototypes/field-station/together.mjs"
   ],
   "retiredHistoryAssets": {
     "docs/images/homepage-art-pack-notebook.webp": {
