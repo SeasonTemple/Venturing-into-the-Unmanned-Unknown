@@ -1,10 +1,24 @@
 # 原野观测站 · 离线试玩
 
-[下一次交接](../../docs/game/handoff.md) · [项目基线](../../docs/game/outline.md) · [同行规则](../../docs/game/gameplay.md) · [技术设计](../../docs/game/engineering.md) · [试玩方法](../../docs/game/playtest.md)
+[当前交接](../../docs/game/handoff.md) · [项目基线](../../docs/game/outline.md) · [同行规则](../../docs/game/gameplay.md) · [技术设计](../../docs/game/engineering.md) · [试玩方法](../../docs/game/playtest.md)
 
-**「檐下到水弯」连续探索尚未开工。以下入口均为旧版玩法验证。**
+## 檐下到水弯 · 连续探索首版
 
-换电脑时，使用有仓库推送权限的账号登录 GitHub CLI，在仓库根目录运行 `node prototypes/field-station/build-together.mjs --restore`。命令会校验并恢复五幅场景、三份独立参考和六份人物资料，再构建旧版。人物和参考图不参与构建。先读[交接说明与人物评审进度](../../docs/game/handoff.md)。
+在仓库根运行 `node prototypes/field-station/build-bend.mjs`，直接打开 `.scratch/output/bend.html`。普通构建不联网。仅有代码时可以玩，人物会退回单向对照。换机时请先按下节恢复原有转向与头像贴图。
+
+点地面或用 WASD、方向键移动，靠近后按 E 查看。R 自主探路，空格停车，F 召回，J 查看手记或走回檐下，H 隐藏界面。用手记中的车载报告走到现场。是否应答由人决定。刷新重新开始。试玩仍用较早的负重步态。试着在路中折返，再停下看脚步和工具箱如何收稳。
+
+在脚边长按、按住 Shift 移动或按 Shift 点地面可轻走。开启环境声，先停车再轻走到旧桩，召回四轮车。看车如何转向、起步、留下双辙，对比你和车先后靠近时岸边豆娘的动静。
+
+## 换机与人物评审
+
+先读[交接说明与人物评审进度](../../docs/game/handoff.md)。准备 Node.js 24、系统 tar 和已用仓库推送账号登录的 GitHub CLI。在仓库根目录运行一次。
+
+```sh
+node prototypes/field-station/build-together.mjs --restore
+```
+
+从两份未发布草稿恢复 14 份原始资料和 97 份后续资料，构建水弯、静态对照和旧版。打开 `.scratch/output/bend-figure.html` 比较首页、第三稿和八向静态稿。打开 `.scratch/figure-eight/motion-11/preview.html` 逐帧对比第 10、11 版左手。新动作仍在独立评审，未接入试玩或首页。
 
 ## 松林来信 · 本地评审
 
@@ -31,6 +45,7 @@ node prototypes/field-station/build-together.mjs
 
 ## 从哪里改
 
+- 水弯由[独立构建](build-bend.mjs)生成。[场地与探查](bend.mjs)、[人车绘制](bend-land.mjs)、[输入与手记](bend-ui.mjs)和[技术设计](../../docs/game/engineering.md)对应当前试玩。
 - [together.mjs](together.mjs) 管理地点、交接、手记与按键。[页面模板](together.html)和[样式](together.css)负责展示。模板需要先构建。
 - [scout.mjs](scout.mjs) 处理试路、旧案和改判。[companion.mjs](companion.mjs) 使用[首页原画](../../site/public/meadow/hero-v04.webp)中站房右侧的机器人，单独叠加随车装备。
 - 当前保留的五张试玩基线为[水弯](water-bend.webp)、[浅沟](ford.webp)、[坡顶](hill.webp)、[坡后](beyond.webp)和[手记](folio.webp)。它们是原尺寸无损 WebP，随分支检出，尚待最终美术评审。两个基线试玩均不依赖本地试稿。

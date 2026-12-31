@@ -6,11 +6,30 @@
 
 [正式首页](../../site/src/components/MeadowHero.astro)继续承载阅读入口。[三维巡测](../../prototypes/field-station/README.md)和二维降级地图仍跑原规则。[R1 判据](../../prototypes/field-station/admission.mjs)与[交班回放](../../prototypes/field-station/handoff.mjs)单独保留，用来复测同源证据、授权、延迟回执和撤回。
 
-[跨设备启动说明](../../prototypes/field-station/README.md)列出了完整入口。运行时使用[试路逻辑](../../prototypes/field-station/scout.mjs)、[机器人绘制](../../prototypes/field-station/companion.mjs)和[交互](../../prototypes/field-station/together.mjs)。五张当前基线随分支保存。用 Node.js 24 在仓库根运行构建，打开生成的 `.scratch/output/field-station-together.html`。
+[跨设备启动说明](../../prototypes/field-station/README.md)列出两个独立构建。水弯从 `bend-ui.mjs` 启动，输出 `.scratch/output/bend.html` 和 `bend-figure.html`。旧版使用[试路逻辑](../../prototypes/field-station/scout.mjs)、[机器人绘制](../../prototypes/field-station/companion.mjs)和[交互](../../prototypes/field-station/together.mjs)，输出 `.scratch/output/field-station-together.html`。五张 WebP 基线随分支保存。用 Node.js 24 在仓库根执行离线构建与检查。
+
+    node prototypes/field-station/build-bend.mjs
 
     node prototypes/field-station/build-together.mjs
     node --test scripts/scout.test.mjs scripts/field-station.test.mjs
+    node --test scripts/restore-field-station.test.mjs
     node scripts/validate.mjs
+
+### 换机和本地资料
+
+只在显式运行 `node prototypes/field-station/build-together.mjs --restore` 时调用[恢复脚本](../../scripts/restore-field-station.mjs)，按[交接说明](handoff.md)恢复并构建两个入口。缺件才通过 GitHub CLI 获取。压缩包在调用系统 tar 前核验 SHA-256。临时目录中检查数量、目录范围与已有文件的摘要，复制时禁止覆盖。没有自动运行恢复的制作脚本，也不会把技能写入用户目录。
+
+[水弯构建](../../prototypes/field-station/build-bend.mjs)仅在旧转向和头像两张贴图都在时打入 `turn.png` 与 `portrait.png`，否则回退到单向对照。原画、修订头像、八向分层稿与动作 11 的评审链接仅在对照页按本地可用性显示。动作 11 本身是离线时间轴，未接入实时步态或默认首页。
+
+## 檐下到水弯
+
+车每次从 6.7 米内提取未核实的局部信号。基础强度为 1 减去距离除以 7，脉冲加 0.28。距人要去的地方不足 3 米时减 4，减少重复探查。选点只接收位置、征兆与强度，没有物件编号或事后结论。无信号时选最近的未访问探索点。距线索小于 0.86 米才核实。
+
+在根目录执行 `node prototypes/field-station/build-bend.mjs`。独立入口为 `.scratch/output/bend.html`。[行进与探查](../../prototypes/field-station/bend.mjs)按世界坐标移动人和车，[接地反馈](../../prototypes/field-station/bend-ground.mjs)按各自的实际位移累计步距和轮距。碰壁或原地停车不会再生成脚步与轮迹。[步态](../../prototypes/field-station/bend-gait.mjs)在世界坐标固定支撑脚，普通和轻走分别以 0.68 米和 0.43 米为目标步长。换脚时才提交脚印和声音，停步收脚不推动角色。[人物绘制](../../prototypes/field-station/bend-walker.mjs)用髋、踝解算双段腿，投影后铺上[第三稿材料](../../prototypes/field-station/bend-cloth.mjs)。试作以 102 像素每米做局部近似。箱体绕握点滞后摆动，后脑和后领为推定，未使用完整动捕序列。
+
+[四轮车](../../prototypes/field-station/bend-rover.mjs)沿已验证可通行的路径先转向、后加速。轮半径 0.174 米、轮距 0.62 米，左右轮行程按车心位移分别减、加半轮距乘转角。原地转向两侧反转，不累计前进距离。停车冻结轮角。每轮按车身朝向定位，在胎面中央和两肩取样地面高度。地面函数与水洼椭圆和草路边界共用坐标，起伏为程序估计。四个阻尼弹簧的响应合成车身升降、俯仰和横倾，斜对角高差由悬架吸收。轮胎保持接触，不模拟离地、打滑或动态土壤变形。车体正面的双舱与线缆一起从原画取样，按观察方向投影车壳、天线、悬架和胎纹。
+
+水洼取样与[画面](../../prototypes/field-station/bend-land.mjs)共用位置。湿接触产生短时水纹，干地留下鞋印或双辙，草叶按附近压力恢复。五丛芦苇上共有八只豆娘，各有栖点、短飞和归巢时间。轻走、普通脚步、行车和原地转向的惊扰半径依次为 0.43、1.42、2.18 和 1.65 米。安静 3.2 秒后逐渐恢复。这些都是本段试玩参数，本次游玩结束后清空。环境声需手动开启。
 
 ## 松林来信
 

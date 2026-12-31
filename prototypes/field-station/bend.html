@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>檐下到水弯 · 原野观测站</title>
+<style>/*STYLE*/</style></head>
+<body>
+<!--VIEWS-->
+<img hidden id="original" src="__HERO__" alt=""><img hidden id="bank" src="__BEND__" alt="">
+<main>
+<canvas id="field" aria-label="点击地面走动，方向键或 WASD 移动，E 查看身旁物件"></canvas>
+<header><small id="weather">原野观测站　/　雨后</small><h1 id="where">檐下</h1></header>
+<nav><button id="air" aria-pressed="false">环境声关</button><button id="diary">手记</button><button id="hide" aria-label="只看原野">⛶</button></nav>
+<div id="story" role="status" hidden></div>
+<div id="actions" hidden><button id="look"></button><button id="reply" hidden>回一声</button></div>
+<footer>
+<div id="radio"><i></i>四轮车　<span id="mode">跟随</span></div>
+<div id="keys"><button id="find">自主探路</button><button id="recall">跟我走</button><button id="stop">停车</button></div>
+</footer>
+<div id="tip">点地面行走　·　按住 Shift 或在脚边长按可轻走</div>
+</main>
+<dialog id="notes"><button id="close" aria-label="合上">×</button><small>原野观测站　 /　 01</small>
+<h2>水弯手记</h2>
+<p>撤离记录写着，西岸已经断电七年。今天清晨，接收机里多了两声短响。</p>
+<section id="log"></section>
+<details open><summary>怎么同行</summary><p>点击地面或用方向键、WASD 自由走动。靠近物件时按 E 或点提示。按住 Shift 移动或按 Shift 点地面可以轻走。触屏可在脚边长按，沿前进方向拖远就能加快脚步。</p><p>按 R 让车自行探路，空格叫停，F 召回。车会循声找东西，核实后把发现留在这里。点击记录可以走到它去过的地方。</p><p>J 开合手记，H 隐去界面。此页只保留当次进度，刷新重新出发。</p></details>
+<button id="home">走回檐下</button>
+</dialog>
+<script type="module">/*MODULE*/</script></body></html>

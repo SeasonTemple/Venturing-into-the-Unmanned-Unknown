@@ -11,6 +11,15 @@ import { makeDay, rank, sense, count } from '../prototypes/field-station/traces.
 import { grove, chooseTrail } from '../prototypes/field-station/grove.mjs';
 import { createScout, trial } from '../prototypes/field-station/scout.mjs';
 
+import { createWalk, dist, dock, objects, free } from '../prototypes/field-station/bend.mjs';
+import { project, unproject } from '../prototypes/field-station/bend-land.mjs';
+import { standing } from '../prototypes/field-station/bend-figure.mjs';
+
+import {suspension} from '../prototypes/field-station/bend-rover.mjs';
+import {terrainHeight,submerged,verge} from '../prototypes/field-station/bend-ground.mjs';
+import {skeleton} from '../prototypes/field-station/bend-walker.mjs';
+import {costumePose} from '../prototypes/field-station/bend-costume.mjs';
+
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 
 test('项目指引能追到现有文件，手记所引章节与书籍配置一致', () => {
@@ -641,5 +650,321 @@ test('三个天气下按主题自主核查、返航，设备由人启用且一�
     assert.equal(!!next.state.facts.bridge,goal==='well');
     if(goal==='sky')assert.equal(v.sectors.filter(c=>c.sign).length,8);
     if(goal==='bird')assert.ok(v.sectors.filter(c=>c.sign).length>=3);
+  }
+});
+function runWalk(game, seconds) {
+  for (let i = 0; i < seconds * 40; i++) {
+    game.tick(.025);
+    const { me, car } = game.s;
+    assert.ok(free(me.x, me.z));
+    assert.ok(free(car.x, car.z, .35));
+  }
+}
+
+test('水弯沿同一地面投影、绕行和折返，始终可走回檐下', () => {
+  const game = createWalk();
+  for (const site of objects) {
+    const cam = { x: -4, z: 2 };
+    const { x, y } = project(site, cam);
+    assert.ok(dist(unproject(x, y, cam), site) < 1e-8);
+    game.walk(site);
+    runWalk(game, 12);
+    assert.equal(game.nearby()?.id, site.id);
+    game.walk(dock);
+    runWalk(game, 12);
+    assert.ok(dist(game.s.me, dock) < .2);
+  }
+});
+
+test('伙伴在感知范围外没有答案，人的行进方向会改变它的首个发现', () => {
+  const first = [];
+  for (const site of [objects[0], objects[3]]) {
+    const game = createWalk();
+    game.walk(site);
+    game.order('search');
+    runWalk(game, 1);
+    assert.equal(game.s.log.length, 0);
+    assert.equal(game.s.plan, '沿岸探路');
+    runWalk(game, 10);
+    first.push([...game.s.checked][0]);
+    game.order('stay');
+    const before = { ...game.s.car };
+    runWalk(game, 3);
+    assert.equal(dist(before, game.s.car), 0);
+    game.order('follow');
+    runWalk(game, 8);
+    assert.ok(dist(game.s.car, game.s.me) < 2);
+  }
+  assert.deepEqual(first, ['tape', 'glass']);
+});
+
+test('已读的桩不重复回报，车在断口待命，只有会合并听取信号后才能选择', () => {
+  const game = createWalk();
+  game.walk(objects[0]);
+  game.order('search');
+  runWalk(game, 6);
+  game.inspect();
+  runWalk(game, 32);
+  assert.equal(game.s.checked.has('post'), false);
+  assert.equal(game.s.checked.has('relay'), true);
+  assert.ok(game.supporting());
+  assert.equal(game.s.sent, false);
+  game.walk(objects[1]);
+  runWalk(game, 5);
+  game.inspect();
+  assert.equal(game.s.sent, false);
+  game.inspect(false);
+  assert.equal(game.s.sent, 'silent');
+  game.inspect(true);
+  assert.equal(game.s.sent, 'silent');
+});
+
+test('人先到断口，后到的车能避开水岸并接通线路', () => {
+  const game = createWalk();
+  game.walk(objects[1]);
+  runWalk(game, 12);
+  game.inspect();
+  runWalk(game, 6);
+  assert.ok(game.supporting());
+  assert.ok(dist(game.s.car, game.s.me) > 1);
+  game.inspect();
+  game.inspect(true);
+  assert.equal(game.s.sent, 'reply');
+});
+
+test('独立场景的身份底图仍从首页原画直接取样', () => {
+  const calls = [], hero = {};
+  const ctx = { save(){}, restore(){}, translate(){}, clip(){}, drawImage(...args){ calls.push(args); } };
+  const source = read('prototypes/field-station/bend-figure.mjs').replaceAll('export ', '');
+  const person = runInNewContext(source + '\nstanding(hero)', {
+    hero, Path2D: class {}, document: { createElement: () => ({ getContext: () => ctx }) },
+  });
+  assert.equal(typeof standing, 'function');
+  assert.deepEqual([person.width, person.height], [84, 181]);
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0][0], hero);
+});
+
+test('按住方向键顶住站房时，没有实移就没有脚步或多余足迹', () => {
+  const game = createWalk();
+  game.order('stay');
+  for (let i = 0; i < 50; i++) game.tick(.025, 1, 0);
+  const { me, car } = game.s;
+  const before = [me.contacts, me.distance];
+  assert.equal(me.speed, 0);
+  for (let i = 0; i < 60; i++) game.tick(.025, 1, 0);
+  assert.deepEqual([me.contacts, me.distance], before);
+  game.tick(.025, -1, 0);
+  assert.ok(me.speed > 0 && me.speed < 1.9);
+  game.tick(.025);
+  assert.equal(me.speed, 0);
+  assert.equal(car.contacts, 0);
+});
+
+test('同一路线轻走可保留旧桩边的虫声，普通脚步惊散虫群，安静后恢复', () => {
+  for (const soft of [true, false]) {
+    const game = createWalk();
+    game.order('stay');
+    game.walk(objects[0], soft);
+    const { ground, me } = game.s;
+    const patch = ground.reeds[2];
+    const pair = ground.bugs.filter(b => b.home === patch);
+    assert.equal(pair.length, 2);
+    const phases = new Set();
+    let water = false;
+    for (let i = 0; i < 780 && me.path.length; i++) {
+      game.tick(.025);
+      phases.add(pair[0].phase);
+      if (ground.marks.some(m => m.wet)) water = true;
+    }
+    assert.equal(game.nearby().id, 'post');
+    assert.equal(water, true);
+    assert.ok(soft ? patch.alarm === 0 : patch.alarm > .8);
+    assert.equal(phases.has('escape'), !soft);
+    assert.ok(phases.has('dart'));
+    assert.notEqual(pair[0].until, pair[1].until);
+    assert.equal(ground.reeds[4].alarm, 0);
+    let perched = false;
+    for (let i = 0; i < 560; i++) {
+      game.tick(.025);
+      const b = pair[0];
+      if (b.phase === 'rest' && dist(b, b.perch) < .02 && Math.abs(b.h - b.perch.h) < .02) perched = true;
+    }
+    assert.ok(perched);
+    assert.ok(patch.alarm < .01);
+    assert.ok(ground.marks.every(m => !m.wet));
+  }
+});
+
+test('车独自渐进起步，轮迹成对、扰动近岸，停车后草先恢复、痕迹再消退', () => {
+  const game = createWalk();
+  const { ground, me, car } = game.s;
+  game.order('search');
+  game.tick(.025);
+  assert.ok(car.motor > 0 && car.speed === 0);
+  assert.ok(car.roll[0] === -car.roll[1]);
+  runWalk(game, .6);
+  const [l, r] = ground.marks;
+  assert.ok(l.wheel && r.wheel && Math.abs(dist(l, r) - .62) < .001);
+  assert.ok(ground.pressure(l.x, l.z, game.s.time) > 0);
+  for (let i = 0; i < 440 && !game.s.checked.has('tape'); i++) game.tick(.025);
+  assert.ok(ground.reeds[0].alarm > .9);
+  assert.ok(ground.bugs.some(b => b.home === ground.reeds[0] && b.phase === 'escape'));
+  assert.equal(me.distance, 0);
+  game.order('stay');
+  const n = car.contacts;
+  runWalk(game, 14);
+  assert.equal(car.contacts, n);
+  assert.equal(ground.pressure(l.x, l.z, game.s.time), 0);
+  assert.ok(ground.marks.length > 0);
+  runWalk(game, 20);
+  assert.equal(ground.marks.length, 0);
+});
+
+test('差速车按实际路程滚动，转向有速度上限，停车立即锁住两侧轮胎', () => {
+  const game = createWalk();
+  const { car } = game.s;
+  game.order('search');
+  let pivot = false, straight = false;
+  for (let i = 0; i < 750; i++) {
+    const { x, z, yaw } = car;
+    const [l, r] = car.roll;
+    game.tick(.025);
+    const dl = (car.roll[0] - l) * .174, dr = (car.roll[1] - r) * .174;
+    const step = dist({ x, z }, car);
+    assert.ok(Math.abs((dl + dr) / 2 - step) < 1e-8);
+    assert.ok(Math.abs((dl - dr) / .62 - (car.yaw - yaw)) < 1e-8);
+    assert.ok(Math.abs(car.yaw - yaw) <= 3.65 * .025 + 1e-8);
+    if (step > 0) {
+      assert.ok(Math.abs(car.x - x - step * Math.cos(car.yaw)) < 1e-8);
+      assert.ok(Math.abs(car.z - z - step * Math.sin(car.yaw)) < 1e-8);
+      if (dl > 0 && dr > 0) straight = true;
+    } else if (dl * dr < 0) pivot = true;
+  }
+  assert.ok(pivot && straight);
+  game.order('follow');
+  runWalk(game, .25);
+  assert.ok(car.motor > 0);
+  game.order('stay');
+  const stopped = [car.yaw, ...car.roll, car.x, car.z];
+  runWalk(game, 2);
+  assert.equal(car.motor, 0);
+  assert.deepEqual([car.yaw, ...car.roll, car.x, car.z], stopped);
+});
+
+test('负重步伐锁定支撑脚，触地时同步鞋印，停步后箱体摆动衰减', () => {
+  for (const soft of [true,false]) {
+    const game=createWalk();
+    game.order('stay');
+    const {me,ground}=game.s,q=me.gait;
+    let lift=0,swing=0;
+    for(let i=0;i<106;i++){
+      const support=q.feet[q.stance], {x,z}=support;
+      const count=me.contacts;
+      game.tick(.025,-1,0,soft);
+      assert.deepEqual([support.x,support.z],[x,z]);
+      assert.ok(q.feet.some(f=>f.h===0));
+      if(me.contacts>count){
+        assert.notEqual(q.feet[q.stance],support);
+        assert.ok(dist(ground.marks.at(-1),q.feet[q.stance])<1e-6);
+      }
+      swing=Math.max(swing,Math.abs(q.swing));
+      lift=Math.max(lift,...q.feet.map(f=>f.h));
+    }
+    assert.ok(me.contacts>=3 && swing>.01);
+    assert.ok(soft?lift<.05:lift>.06);
+    const {x,z,contacts}=me;
+    runWalk(game,1.5);
+    assert.deepEqual([me.x,me.z,me.contacts],[x,z,contacts]);
+    assert.ok(q.feet.every(f=>Math.abs(f.h)<1e-6 && f.pitch===0));
+    assert.ok(Math.abs(q.swing)<.001);
+  }
+});
+
+test('行进中折返不瞬间翻面，刹车时车轮锁定且悬架回稳', () => {
+  const game=createWalk();
+  const {me,car}=game.s;
+  game.order('search');
+  for(let i=0;i<52;i++)game.tick(.025,-1,0);
+  assert.ok(car.speed>0);
+  game.order('stay');
+  const wheel=[...car.roll];
+  let pitch=0;
+  const turns=new Set();
+  let leads=false;
+  for(let i=0;i<32;i++){
+    const prev=costumePose(me.gait);
+    game.tick(.025,1,0);
+    const pose=costumePose(me.gait);
+    turns.add(pose.body);
+    leads ||= pose.head!==pose.body;
+    assert.ok([0,1,7].includes((pose.body-prev.body+8)%8));
+    assert.ok(Math.abs(pose.grip-prev.grip)<10);
+    pitch=Math.max(pitch,Math.abs(car.tilt));
+  }
+  assert.deepEqual([...turns],[2,3,4,5,6]);
+  assert.ok(leads);
+  assert.ok(pitch>.003 && pitch<.08);
+  runWalk(game,1);
+  assert.ok(Math.abs(car.tilt)<.0001);
+  assert.deepEqual(car.roll,wheel);
+});
+test('一只轮胎上坡时另三轮保持原高度，车体有滞后，回平后弹簧收稳',()=>{
+  for(let i=0;i<4;i++){
+    const car={x:0,z:0,yaw:0};
+    const ride=suspension(car,.025,()=>0);
+    const corner=ride.wheels[i];
+    const bump=(x,z)=>Math.hypot(x-corner.x,z-corner.z)<.11?.045:0;
+    suspension(car,.025,bump);
+    assert.ok(corner.compression>.03 && corner.travel>0 && corner.travel<.045);
+    assert.ok(ride.wheels.every(w=>w===corner||w.ground===0&&w.travel===0));
+    assert.ok(ride.pitch*corner.u>0 && ride.bank*corner.v>0);
+    for(let k=0;k<80;k++)suspension(car,.025,()=>0);
+    assert.ok(ride.wheels.every(w=>Math.abs(w.compression)<.00001));
+  }
+});
+
+test('实走路线包含硬地、草、土路和积水，车轮位置跟随转向，停车仍贴地',()=>{
+  const game=createWalk(),{car}=game.s;
+  game.order('search');
+  const terrain=new Set();
+  let range=0;
+  for(let i=0;i<1100;i++){
+    game.tick(.025);
+    const wheels=car.ride.wheels;
+    for(const w of wheels){
+      terrain.add(submerged(w.x,w.z)?'pool':w.x>3?'bay':verge(w.x,w.z)<0?'path':'grass');
+      assert.ok(Math.abs(dist(car,w)-Math.hypot(w.u,w.v))<1e-8);
+      assert.ok(Math.abs(w.compression)<.09);
+    }
+    const heights=wheels.map(w=>w.ground);
+    range=Math.max(range,Math.max(...heights)-Math.min(...heights));
+  }
+  assert.equal(terrain.size,4);
+  assert.ok(range>.04);
+  assert.equal(terrainHeight(7,11),0);
+  assert.ok(terrainHeight(-2.1,10.4)<-.04);
+  game.order('stay');
+  const ground=car.ride.wheels.map(w=>w.ground);
+  runWalk(game,2);
+  assert.deepEqual(car.ride.wheels.map(w=>w.ground),ground);
+  assert.ok(car.ride.wheels.every(w=>Math.abs(w.velocity)<1e-5));
+});
+
+test('连续折返时髋踝不超出腿长，视线先于胸腰转动，停下后不再摆肩',()=>{
+  for(const period of [2,4,9,17,34,54]){
+    const game=createWalk(),{me}=game.s;
+    for(let i=0;i<190;i++){
+      game.tick(.025,Math.floor(i/period)%2?1:-1,0);
+      const q=me.gait;
+      if(i===period){
+        assert.ok(q.gaze<q.chest && q.chest<q.yaw);
+      }
+      for(const l of skeleton(me).legs)assert.ok(l.span<=81.00001);
+      assert.ok(q.feet.some(f=>f.h===0));
+      if(q.phase===0)assert.ok(dist(...q.feet)>.08);
+    }
+    runWalk(game,1.5);
+    for(const n of ['transfer','twist','shoulder','swing'])assert.ok(Math.abs(me.gait[n])<.001);
   }
 });

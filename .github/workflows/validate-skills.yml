@@ -25,10 +25,12 @@ jobs:
         run: node scripts/validate.mjs
 
       - name: Test rover learning and field station references
-        run: node --test scripts/scout.test.mjs scripts/field-station.test.mjs
+        run: node --test scripts/scout.test.mjs scripts/field-station.test.mjs scripts/restore-field-station.test.mjs
 
-      - name: Build standalone field station from checkout
-        run: node prototypes/field-station/build-together.mjs
+      - name: Build both standalone field station pages without draft access
+        run: |
+          node prototypes/field-station/build-together.mjs
+          node prototypes/field-station/build-bend.mjs
 
       - name: Check tag matches book.config.json version (warning only)
         if: startsWith(github.ref, 'refs/tags/v')

@@ -13,4 +13,7 @@ description: 实现或复测《迈向无人区》四轮车试路、分阶段感�
 - **接管失效。** 在到达、轻试和承重后分别叫停。合上手记、切标签、回到首屏再进，查重复回调、焦点、旧任务与重开。交出相机不等于扩大区域授权。
 - **复现 R1。** 查[对照表](../gameplay.md)和[旧试玩说明](../../../prototypes/field-station/README.md)。同一把尺的照片不能互作旁证，撤回不能抹去原件。不要用交班程序的结果证明新车学会了选路。
 
-根目录运行 `node --test scripts/scout.test.mjs scripts/field-station.test.mjs` 与 `node scripts/validate.mjs`。界面改动先从干净检出运行 `node prototypes/field-station/build-together.mjs`，再走实际浏览器输入。报告测试边界。维护源码和明确保留的五张基线图按路径登记。其他实验素材、构建输出和工具日志留在忽略目录。
+- **水弯选点与接地。** 先读[水弯规则](../gameplay.md)。分别记录人要去哪里、车决策时收到的信号、抵近时才有的报告。用相同输入复查跟随、分头和召回。脚印、轮迹按实际位移核对，分轮高度与地表取样一致。测试原地左右换向、湿地刹停和单轮上坎。
+- **换机后画面不同。** 先看[交接说明](../handoff.md)。区分无草稿的单向人物、恢复后试玩读到的两张旧贴图和独立动作评审。不要让试玩依赖评审工程。改恢复流程时测离线重跑、缺件、损坏、已有改稿和旧版对照。
+
+根目录运行 `node --test scripts/scout.test.mjs scripts/field-station.test.mjs`、`node --test scripts/restore-field-station.test.mjs` 与 `node scripts/validate.mjs`。界面改动先从干净检出运行 `node prototypes/field-station/build-bend.mjs` 和 `node prototypes/field-station/build-together.mjs`，再走实际浏览器输入。报告测试边界。维护源码和明确保留的五张基线图按路径登记。其他实验素材、构建输出和工具日志留在忽略目录。
